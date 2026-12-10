@@ -1,0 +1,4 @@
+jdk:
+  - openjdk17
+install:
+  - ./gradlew :vrcountrycode:publishReleasePublicationToMavenLocal -PvrccGroup=com.github.vivekkumar9798 -PvrccArtifact=VRCountryCode -PvrccVersion=$VERSION --no-configuration-cache

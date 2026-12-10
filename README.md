@@ -49,10 +49,52 @@
 | compileSdk | 37.1 |
 | Java | 17 |
 | Android Gradle Plugin | 9.5+ |
+| Kotlin | 2.5+ (the library is compiled with Kotlin 2.5) |
 
 ## Installation
 
-### Option 1: as a module
+### Option 1: JitPack (recommended)
+
+[![JitPack](https://jitpack.io/v/vivekkumar9798/VRCountryCode.svg)](https://jitpack.io/#vivekkumar9798/VRCountryCode)
+
+Add the JitPack repository:
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+```
+
+Add the dependency:
+
+```kotlin
+// app/build.gradle.kts
+dependencies {
+    implementation("com.github.vivekkumar9798:VRCountryCode:1.0.0")
+}
+```
+
+Or with a version catalog:
+
+```toml
+[versions]
+vrcountrycode = "1.0.0"
+
+[libraries]
+vrcountrycode = { module = "com.github.vivekkumar9798:VRCountryCode", version.ref = "vrcountrycode" }
+```
+
+### Option 2: download from GitHub Releases
+
+Every [release](https://github.com/vivekkumar9798/VRCountryCode/releases) has the library `.aar`, a sources jar and a demo app `.apk`.
+If you add the `.aar` by hand, you also need its dependencies (libphonenumber-android, Material, Compose Material 3, play-services-auth). JitPack adds them for you.
+
+### Option 3: as a module
 
 Copy the `vrcountrycode` folder into your project, then:
 
@@ -66,7 +108,7 @@ dependencies {
 }
 ```
 
-### Option 2: from Maven Local
+### Option 4: from Maven Local
 
 ```bash
 ./gradlew :vrcountrycode:publishToMavenLocal

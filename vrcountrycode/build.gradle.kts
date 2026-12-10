@@ -59,11 +59,25 @@ dependencies {
 publishing {
     publications {
         register<MavenPublication>("release") {
-            groupId = "com.vr"
-            artifactId = "vrcountrycode"
-            version = "1.0.0"
+            groupId = providers.gradleProperty("vrccGroup").getOrElse("com.vr")
+            artifactId = providers.gradleProperty("vrccArtifact").getOrElse("vrcountrycode")
+            version = providers.gradleProperty("vrccVersion").getOrElse("1.0.0")
             afterEvaluate {
                 from(components["release"])
+            }
+            pom {
+                name = "VRCountryCode"
+                description = "Kotlin country code picker and phone number input for Android, with XML and Jetpack Compose components"
+                url = "https://github.com/vivekkumar9798/VRCountryCode"
+                licenses {
+                    license {
+                        name = "The Apache License, Version 2.0"
+                        url = "https://www.apache.org/licenses/LICENSE-2.0.txt"
+                    }
+                }
+                scm {
+                    url = "https://github.com/vivekkumar9798/VRCountryCode"
+                }
             }
         }
     }
