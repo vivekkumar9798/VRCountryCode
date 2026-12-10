@@ -14,6 +14,7 @@
   <img src="https://img.shields.io/badge/compileSdk-37.1-0B57D0" alt="compileSdk 37.1" />
   <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF" alt="Kotlin 2.5" />
   <img src="https://img.shields.io/badge/Compose-Material%203-4285F4" alt="Compose Material 3" />
+  <img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="Apache 2.0" />
 </p>
 
 <p align="center">
@@ -262,3 +263,23 @@ The instrumented tests check every country code and NANP area code against libph
 - [Material Components](https://github.com/material-components/material-components-android) and Jetpack Compose Material 3
 - [Google Identity Services](https://developers.google.com/identity/phone-number-hint/android) for the phone number hint
 - Time zone data from the [IANA tz database](https://www.iana.org/time-zones) (`zone1970.tab`)
+
+## License
+
+```
+Copyright 2026 Vivek
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
+VRCountryCode is a Kotlin rewrite inspired by the open source CountryCodePicker library (Apache 2.0).
