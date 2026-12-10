@@ -5,8 +5,9 @@
 <h1 align="center">VRCountryCode</h1>
 
 <p align="center">
-  A modern country code picker and phone number input for Android, written in Kotlin,<br/>
-  with ready-made components for both XML Views and Jetpack Compose.
+  A modern country code picker (CCP) and phone number input for Android, written in Kotlin,<br/>
+  with ready-made components for both XML Views and Jetpack Compose.<br/>
+  Country picker with search, dial codes and emoji flags, plus phone number validation and formatting for OTP login screens.
 </p>
 
 <p align="center">
