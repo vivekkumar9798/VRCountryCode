@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="vrcc_spacing_small">4dp</dimen>
+    <dimen name="vrcc_spacing">8dp</dimen>
+    <dimen name="vrcc_spacing_large">16dp</dimen>
+    <dimen name="vrcc_spacing_xlarge">24dp</dimen>
+    <dimen name="vrcc_item_height">56dp</dimen>
+    <dimen name="vrcc_flag_size">22sp</dimen>
+    <dimen name="vrcc_arrow_size">20dp</dimen>
+    <dimen name="vrcc_input_height">60dp</dimen>
+    <dimen name="vrcc_input_radius">16dp</dimen>
+    <dimen name="vrcc_stroke">1dp</dimen>
+    <dimen name="vrcc_stroke_focused">2dp</dimen>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vrcc_search_hint">Cari&#8230;</string>
+    <string name="vrcc_no_result_found">Hasil tidak ditemukan</string>
+    <string name="vrcc_select_country">Pilih Negara</string>
+    <string name="vrcc_cd_picker">Negara %1$s, %2$s. Ganti negara</string>
+    <string name="vrcc_section_recent">Terbaru</string>
+    <string name="vrcc_section_suggested">Disarankan</string>
+    <string name="vrcc_section_all">Semua negara</string>
+    <string name="vrcc_cd_selected">Dipilih</string>
+    <string name="vrcc_phone_label">Nomor ponsel</string>
+    <string name="vrcc_status_empty">Pilih negara dan masukkan nomor Anda</string>
+    <string name="vrcc_status_valid">Nomor valid</string>
+    <string name="vrcc_status_invalid">Masukkan nomor yang valid untuk %1$s</string>
+    <string name="vrcc_cd_clear">Hapus nomor</string>
+</resources>

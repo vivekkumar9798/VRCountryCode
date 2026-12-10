@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vrcc_search_hint">Ara&#8230;</string>
+    <string name="vrcc_no_result_found">Sonuç bulunamadı</string>
+    <string name="vrcc_select_country">Ülke Seçiniz</string>
+    <string name="vrcc_cd_picker">Ülke %1$s, %2$s. Ülkeyi değiştir</string>
+    <string name="vrcc_section_recent">Son kullanılanlar</string>
+    <string name="vrcc_section_suggested">Önerilenler</string>
+    <string name="vrcc_section_all">Tüm ülkeler</string>
+    <string name="vrcc_cd_selected">Seçildi</string>
+    <string name="vrcc_phone_label">Cep telefonu numarası</string>
+    <string name="vrcc_status_empty">Ülkenizi seçip numaranızı girin</string>
+    <string name="vrcc_status_valid">Numara geçerli</string>
+    <string name="vrcc_status_invalid">%1$s için geçerli bir numara girin</string>
+    <string name="vrcc_cd_clear">Numarayı temizle</string>
+</resources>

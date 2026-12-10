@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vrcc_search_hint">buscar &#8230;</string>
+    <string name="vrcc_no_result_found">No se han encontrado resultados</string>
+    <string name="vrcc_select_country">Seleccionar País</string>
+    <string name="vrcc_cd_picker">País %1$s, %2$s. Cambiar país</string>
+    <string name="vrcc_section_recent">Recientes</string>
+    <string name="vrcc_section_suggested">Sugeridos</string>
+    <string name="vrcc_section_all">Todos los países</string>
+    <string name="vrcc_cd_selected">Seleccionado</string>
+    <string name="vrcc_phone_label">Número de móvil</string>
+    <string name="vrcc_status_empty">Selecciona tu país e introduce tu número</string>
+    <string name="vrcc_status_valid">Correcto</string>
+    <string name="vrcc_status_invalid">Introduce un número válido para %1$s</string>
+    <string name="vrcc_cd_clear">Borrar número</string>
+</resources>

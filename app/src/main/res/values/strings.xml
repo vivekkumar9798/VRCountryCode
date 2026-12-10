@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">VR Country Code</string>
+    <string name="login_title">Enter your mobile number</string>
+    <string name="login_subtitle">We will send a 6 digit verification code to this number.</string>
+    <string name="mode_xml">XML View</string>
+    <string name="mode_compose">Compose</string>
+    <string name="action_continue">Continue</string>
+    <string name="terms_text">By continuing you agree to receive an SMS. Carrier rates may apply.</string>
+    <string name="code_sent_message">Verification code sent to %1$s</string>
+</resources>

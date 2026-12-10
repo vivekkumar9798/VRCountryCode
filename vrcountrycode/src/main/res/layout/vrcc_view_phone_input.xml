@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <LinearLayout
+        android:id="@+id/vrcc_input_box"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/vrcc_input_height"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.vr.countrycode.view.VRCountryCodePicker
+            android:id="@+id/vrcc_picker"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:background="?android:attr/selectableItemBackground"
+            android:paddingStart="@dimen/vrcc_spacing_large"
+            android:paddingEnd="@dimen/vrcc_spacing_small"
+            app:vrcc_hideNameCode="true" />
+
+        <View
+            android:id="@+id/vrcc_divider_view"
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="?android:attr/listDivider" />
+
+        <EditText
+            android:id="@+id/vrcc_phone_edt"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:autofillHints="phoneNational"
+            android:background="@null"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="yes"
+            android:inputType="phone"
+            android:maxLines="1"
+            android:paddingStart="10dp"
+            android:paddingEnd="2dp"
+            android:textAppearance="?android:attr/textAppearanceMedium"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textColorHint="?android:attr/textColorSecondary"
+            tools:ignore="LabelFor" />
+
+        <ImageButton
+            android:id="@+id/vrcc_clear_btn"
+            android:layout_width="44dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="2dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/vrcc_cd_clear"
+            android:src="@drawable/vrcc_ic_clear"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/vrcc_status_tv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/vrcc_spacing"
+        android:accessibilityLiveRegion="polite"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/vrcc_spacing_small"
+        android:paddingEnd="@dimen/vrcc_spacing_small"
+        android:textAppearance="?android:attr/textAppearanceSmall" />
+</merge>

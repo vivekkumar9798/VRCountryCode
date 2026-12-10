@@ -1,0 +1,2 @@
+-keep public class com.vr.countrycode.view.VRCountryCodePicker { public <init>(...); }
+-keep public class com.vr.countrycode.view.VRPhoneInputLayout { public <init>(...); }

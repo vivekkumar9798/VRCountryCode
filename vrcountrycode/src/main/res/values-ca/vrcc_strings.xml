@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vrcc_search_hint">Buscar &#8230;</string>
+    <string name="vrcc_no_result_found">No s\'han trobat resultats</string>
+    <string name="vrcc_select_country">Seleccionar País</string>
+    <string name="vrcc_cd_picker">País %1$s, %2$s. Canvia el país</string>
+    <string name="vrcc_section_recent">Recents</string>
+    <string name="vrcc_section_suggested">Suggerits</string>
+    <string name="vrcc_section_all">Tots els països</string>
+    <string name="vrcc_cd_selected">Seleccionat</string>
+    <string name="vrcc_phone_label">Número de mòbil</string>
+    <string name="vrcc_status_empty">Selecciona el país i introdueix el número</string>
+    <string name="vrcc_status_valid">Correcte</string>
+    <string name="vrcc_status_invalid">Introdueix un número vàlid per a %1$s</string>
+    <string name="vrcc_cd_clear">Esborra el número</string>
+</resources>

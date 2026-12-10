@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/vrcc_sheet_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/vrcc_spacing">
+
+    <TextView
+        android:id="@+id/vrcc_title_tv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="@dimen/vrcc_spacing_xlarge"
+        android:paddingEnd="@dimen/vrcc_spacing_xlarge"
+        android:paddingTop="@dimen/vrcc_spacing"
+        android:paddingBottom="@dimen/vrcc_spacing"
+        android:text="@string/vrcc_select_country"
+        android:textAppearance="?attr/textAppearanceTitleLarge" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/vrcc_search_til"
+        style="?attr/textInputOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/vrcc_spacing_large"
+        android:layout_marginEnd="@dimen/vrcc_spacing_large"
+        android:layout_marginBottom="@dimen/vrcc_spacing"
+        android:hint="@string/vrcc_search_hint"
+        app:endIconMode="clear_text"
+        app:startIconDrawable="@drawable/vrcc_ic_search"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/vrcc_search_edt"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <TextView
+        android:id="@+id/vrcc_no_result_tv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="@dimen/vrcc_spacing_xlarge"
+        android:text="@string/vrcc_no_result_found"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/vrcc_country_lv"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null"
+        android:dividerHeight="0dp"
+        android:nestedScrollingEnabled="true"
+        android:scrollbarStyle="outsideOverlay" />
+</LinearLayout>

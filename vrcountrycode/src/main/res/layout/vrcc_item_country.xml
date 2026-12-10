@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/vrcc_item_height"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/vrcc_spacing_xlarge"
+    android:paddingEnd="@dimen/vrcc_spacing_xlarge">
+
+    <TextView
+        android:id="@+id/vrcc_flag_tv"
+        android:importantForAccessibility="no"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/vrcc_spacing_large"
+        android:textSize="@dimen/vrcc_flag_size"
+        tools:text="🇮🇳" />
+
+    <TextView
+        android:id="@+id/vrcc_country_name_tv"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
+        tools:text="India (IN)" />
+
+    <TextView
+        android:id="@+id/vrcc_code_tv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/vrcc_spacing"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textDirection="ltr"
+        tools:text="+91" />
+
+    <ImageView
+        android:id="@+id/vrcc_check_imv"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="@dimen/vrcc_spacing"
+        android:contentDescription="@string/vrcc_cd_selected"
+        android:src="@drawable/vrcc_ic_check"
+        android:visibility="gone"
+        app:tint="?attr/colorPrimary" />
+</LinearLayout>

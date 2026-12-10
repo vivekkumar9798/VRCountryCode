@@ -1,0 +1,264 @@
+<p align="center">
+  <img src="docs/logo.svg" width="120" alt="VRCountryCode logo" />
+</p>
+
+<h1 align="center">VRCountryCode</h1>
+
+<p align="center">
+  A modern country code picker and phone number input for Android, written in Kotlin,<br/>
+  with ready-made components for both XML Views and Jetpack Compose.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/minSdk-24-0B57D0" alt="minSdk 24" />
+  <img src="https://img.shields.io/badge/compileSdk-37.1-0B57D0" alt="compileSdk 37.1" />
+  <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF" alt="Kotlin 2.5" />
+  <img src="https://img.shields.io/badge/Compose-Material%203-4285F4" alt="Compose Material 3" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/xml_view.png" width="240" alt="XML phone input" />
+  &nbsp;
+  <img src="docs/screenshots/country_sheet.png" width="240" alt="Country picker sheet" />
+  &nbsp;
+  <img src="docs/screenshots/compose_dark.png" width="240" alt="Compose field in dark mode" />
+</p>
+
+## Features
+
+- **Two ready-made components**: `VRPhoneInputLayout` for XML and `VRPhoneNumberField` for Compose. Each one bundles the picker, the number field, a clear button and a live status line.
+- **Material 3 bottom sheet** with search, plus Recent, Suggested and All countries sections. The selected country is marked with a tick.
+- **Formats as you type** for every country (powered by libphonenumber). Backspace over a space, dash or bracket deletes the digit before it, so the user never gets stuck.
+- **Real validation**: a number must belong to the selected country. The optional mobile-only mode rejects landlines.
+- **Auto country switch**: when a user types or pastes `+44 20...` or `0081...`, the country changes to match and the national part stays in the field.
+- **Google Phone Number Hint**: the user can fill in their own SIM number with one tap, no permissions needed.
+- **NANP aware**: Jamaica, Puerto Rico, Bahamas and the other `+1` countries are told apart by area code (`+1 876`, `+1 787`, ...).
+- **Localized names** from the system (CLDR), so every Android language works. Sorting follows the user's language, and search ignores accents and also matches English names (`germ` finds *Allemagne*).
+- **Emoji flags**: no image assets, so the library stays light.
+- **Smart default country** from the SIM, then the network, then the time zone, then the locale.
+- **Survives rotation and process death**, including an open picker sheet and a pending phone hint.
+- **Keyboard aware**: when the keyboard opens, the whole input including the status line scrolls into view.
+- Dark mode, RTL (numbers stay left to right), TalkBack labels, R8 rules included.
+
+## Requirements
+
+| | |
+|---|---|
+| minSdk | 24 |
+| compileSdk | 37.1 |
+| Java | 17 |
+| Android Gradle Plugin | 9.5+ |
+
+## Installation
+
+### Option 1: as a module
+
+Copy the `vrcountrycode` folder into your project, then:
+
+```kotlin
+// settings.gradle.kts
+include(":vrcountrycode")
+
+// app/build.gradle.kts
+dependencies {
+    implementation(project(":vrcountrycode"))
+}
+```
+
+### Option 2: from Maven Local
+
+```bash
+./gradlew :vrcountrycode:publishToMavenLocal
+```
+
+```kotlin
+// settings.gradle.kts
+dependencyResolutionManagement {
+    repositories {
+        mavenLocal()
+        google()
+        mavenCentral()
+    }
+}
+
+// app/build.gradle.kts
+dependencies {
+    implementation("com.vr:vrcountrycode:1.0.0")
+}
+```
+
+Your app theme should extend a `Theme.Material3.*` theme.
+
+## Quick start: XML
+
+```xml
+<com.vr.countrycode.view.VRPhoneInputLayout
+    android:id="@+id/phone_input"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:vrcc_defaultNameCode="IN"
+    app:vrcc_countryPreference="IN,US,GB,AE"
+    app:vrcc_mobileOnly="true"
+    app:vrcc_phoneNumberHintEnabled="true" />
+```
+
+```kotlin
+binding.phoneInput.setOnPhoneNumberChangeListener { _, e164, isValid ->
+    continueButton.isEnabled = isValid
+}
+
+binding.phoneInput.setOnDoneListener { _, e164 ->
+    sendOtp(e164)
+}
+
+val number: String? = binding.phoneInput.number
+```
+
+`number` is in E.164 format (`+919876543210`), and it is `null` until the input is valid.
+
+## Quick start: Compose
+
+```kotlin
+@Composable
+fun LoginScreen() {
+    val state = rememberPhoneNumberState(defaultIso = "IN", mobileOnly = true)
+
+    VRPhoneNumberField(
+        state = state,
+        preferredIsos = listOf("IN", "US", "GB", "AE"),
+        enablePhoneNumberHint = true,
+        onDone = { state.e164?.let(::sendOtp) },
+    )
+
+    Button(onClick = { state.e164?.let(::sendOtp) }, enabled = state.isValid) {
+        Text("Continue")
+    }
+}
+```
+
+`PhoneNumberState` exposes `country`, `text`, `isValid`, `e164`, `selectCountry()`, `setNumber()` and `clear()`. It is saved with `rememberSaveable`.
+
+To use just the picker:
+
+```kotlin
+var country by remember { mutableStateOf(CountryUtils.detectCountry(context)) }
+
+VRCountryCodePicker(
+    selectedCountry = country,
+    onCountrySelected = { country = it },
+    preferredIsos = listOf("IN", "US"),
+)
+```
+
+## Picker only: XML
+
+If you want your own text field layout, use `VRCountryCodePicker` with any `EditText`:
+
+```xml
+<com.vr.countrycode.view.VRCountryCodePicker
+    android:id="@+id/picker"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:vrcc_defaultNameCode="US"
+    app:vrcc_countryPreference="US,CA,GB" />
+```
+
+```kotlin
+picker.registerPhoneNumberTextView(binding.phoneEdt)
+picker.setOnCountryChangeListener { country -> /* ... */ }
+picker.setPhoneNumberValidityListener { _, isValid -> /* ... */ }
+
+picker.number          // "+14155552671" or null
+picker.fullNumber      // "14155552671"
+picker.nationalNumber  // "4155552671"
+picker.isValid
+```
+
+## XML attributes
+
+### `VRCountryCodePicker`
+
+| Attribute | Type | Default | Description |
+|---|---|---|---|
+| `vrcc_defaultNameCode` | string | detected | ISO code of the starting country, for example `IN` |
+| `vrcc_countryPreference` | string | | Comma separated ISO codes shown under "Suggested" |
+| `vrcc_customMasterCountries` | string | all | Limit the list to these ISO codes |
+| `vrcc_mobileOnly` | boolean | `false` | Accept mobile numbers only |
+| `vrcc_showRecentCountries` | boolean | `true` | Show the last 3 picked countries |
+| `vrcc_setCountryByTimeZone` | boolean | `true` | Use the time zone when SIM and network are unknown |
+| `vrcc_enableHint` | boolean | `true` | Show an example number for the selected country |
+| `vrcc_enablePhoneAutoFormatter` | boolean | `true` | Format while typing |
+| `vrcc_keyboardAutoPopOnSearch` | boolean | `false` | Open the keyboard when the sheet opens |
+| `vrcc_selectionDialogShowSearch` | boolean | `true` | Show the search field in the sheet |
+| `vrcc_hideNameCode` | boolean | `false` | Hide the ISO code next to the flag |
+| `vrcc_hidePhoneCode` | boolean | `false` | Hide the `+code` |
+| `vrcc_showFullName` | boolean | `false` | Show the full country name |
+| `vrcc_showFlag` | boolean | `true` | Show the emoji flag |
+| `vrcc_showArrow` | boolean | `true` | Show the drop down arrow |
+| `vrcc_clickable` | boolean | `true` | Allow opening the sheet |
+| `vrcc_textColor` | color | theme | Picker text color |
+| `vrcc_textSize` | dimension | | Picker text size |
+| `vrcc_textFont` | string | | Font asset path |
+| `vrcc_flagSize` | dimension | | Flag size |
+| `vrcc_arrowSize` | dimension | | Arrow size |
+| `vrcc_arrowColor` | color | theme | Arrow tint |
+| `vrcc_backgroundColor` | color | transparent | Picker background |
+| `vrcc_dialogTextColor` | color | theme | Sheet text color |
+| `vrcc_dialogBackgroundColor` | color | theme | Sheet background |
+
+### `VRPhoneInputLayout`
+
+It accepts `vrcc_defaultNameCode`, `vrcc_countryPreference`, `vrcc_customMasterCountries`, `vrcc_mobileOnly`, `vrcc_showRecentCountries`, `vrcc_keyboardAutoPopOnSearch` and `android:hint`, plus:
+
+| Attribute | Type | Default | Description |
+|---|---|---|---|
+| `vrcc_phoneNumberHintEnabled` | boolean | `false` | Offer the Google phone number hint on first focus |
+| `vrcc_showStatus` | boolean | `true` | Show the status line under the input |
+| `vrcc_inputHeight` | dimension | `60dp` | Height of the input box |
+| `vrcc_cornerRadius` | dimension | `16dp` | Corner radius of the box |
+| `vrcc_strokeColor` | color | `colorOutline` | Border color |
+| `vrcc_focusedStrokeColor` | color | `colorPrimary` | Border color when focused |
+| `vrcc_errorColor` | color | `colorError` | Border and status color for invalid numbers |
+| `vrcc_validColor` | color | green | Status color for valid numbers |
+| `vrcc_inputBackgroundColor` | color | transparent | Fill color of the box |
+
+To give the phone number hint result to the right view after a rotation, set an `android:id` on `VRPhoneInputLayout`.
+
+## Helpers
+
+```kotlin
+CountryUtils.preload(context)                         // warm the cache, for example in Application.onCreate
+CountryUtils.detectCountry(context)                   // SIM, network, time zone, locale
+CountryUtils.getByIso(context, "jp")
+CountryUtils.getByPhoneCode(context, "+1876")         // Jamaica
+CountryUtils.getByNumber(context, "+447911123456")    // United Kingdom
+
+PhoneNumberHelper.isValid(context, "9876543210", "IN", mobileOnly = true)
+PhoneNumberHelper.formatE164(context, "090-1234-5678", "JP")   // +819012345678
+PhoneNumberHelper.formatInternational(context, "+919876543210", null)
+PhoneNumberHelper.exampleHint(context, "GB")
+```
+
+## Demo app
+
+The `app` module is a sample login screen. It has an XML and a Compose version of the same flow:
+
+```bash
+./gradlew :app:installDebug
+```
+
+## Tests
+
+```bash
+./gradlew :vrcountrycode:testDebugUnitTest
+./gradlew :vrcountrycode:connectedDebugAndroidTest   # needs a device or emulator
+```
+
+The instrumented tests check every country code and NANP area code against libphonenumber. They also cover formatting, cursor position, validation, mobile-only mode, state restore, international paste and backspace over separators.
+
+## Built with
+
+- [libphonenumber-android](https://github.com/MichaelRocks/libphonenumber-android) for parsing, validation and formatting
+- [Material Components](https://github.com/material-components/material-components-android) and Jetpack Compose Material 3
+- [Google Identity Services](https://developers.google.com/identity/phone-number-hint/android) for the phone number hint
+- Time zone data from the [IANA tz database](https://www.iana.org/time-zones) (`zone1970.tab`)
