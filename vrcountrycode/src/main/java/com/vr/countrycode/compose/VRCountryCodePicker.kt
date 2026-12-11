@@ -1,5 +1,6 @@
 package com.vr.countrycode.compose
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -75,6 +76,8 @@ fun VRCountryCodePicker(
     showRecent: Boolean = true,
     enabled: Boolean = true,
     textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
+    onlyIsos: List<String> = emptyList(),
+    excludedIsos: List<String> = emptyList(),
 ) {
     var showSheet by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.vrcc_cd_picker, selectedCountry.name, selectedCountry.phoneCodeWithPlus)
@@ -110,6 +113,8 @@ fun VRCountryCodePicker(
                 showSheet = false
             },
             preferredIsos = preferredIsos,
+            onlyIsos = onlyIsos,
+            excludedIsos = excludedIsos,
             selectedIso = selectedCountry.iso,
             showPhoneCode = showPhoneCode,
             showRecent = showRecent,
@@ -128,17 +133,27 @@ fun CountryPickerBottomSheet(
     countries: List<Country> = rememberCountries(),
     showPhoneCode: Boolean = true,
     showRecent: Boolean = true,
+    onlyIsos: List<String> = emptyList(),
+    excludedIsos: List<String> = emptyList(),
 ) {
     val context = LocalContext.current
     val sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     val scope = rememberCoroutineScope()
     var query by rememberSaveable { mutableStateOf("") }
 
-    val recent = remember(showRecent) {
-        if (showRecent) CountryUtils.getRecentCountries(context) else emptyList()
+    val available = remember(countries, onlyIsos, excludedIsos) {
+        CountryUtils.filterCountries(countries, onlyIsos, excludedIsos)
     }
-    val preferred = remember(countries, preferredIsos) {
-        preferredIsos.mapNotNull { iso -> countries.firstOrNull { it.iso.equals(iso, ignoreCase = true) } }
+    val recent = remember(showRecent, available) {
+        if (showRecent) {
+            val allowed = available.mapTo(HashSet()) { it.iso }
+            CountryUtils.getRecentCountries(context).filter { it.iso in allowed }
+        } else {
+            emptyList()
+        }
+    }
+    val preferred = remember(available, preferredIsos) {
+        preferredIsos.mapNotNull { iso -> available.firstOrNull { it.iso.equals(iso, ignoreCase = true) } }
             .distinctBy { it.iso }
     }
     val filteredRecent = remember(recent, query) { recent.filter { it.matches(query) } }
@@ -146,7 +161,7 @@ fun CountryPickerBottomSheet(
         val shown = filteredRecent.mapTo(HashSet()) { it.iso }
         preferred.filter { it.iso !in shown && it.matches(query) }
     }
-    val filteredAll = remember(countries, query) { countries.filter { it.matches(query) } }
+    val filteredAll = remember(available, query) { available.filter { it.matches(query) } }
 
     val select: (Country) -> Unit = { country ->
         if (showRecent) CountryUtils.addRecentCountry(context, country)
@@ -217,12 +232,14 @@ private fun LazyListScope.section(
 ) {
     if (countries.isEmpty()) return
     if (titleRes != null) {
-        item(key = "header_$key") {
+        stickyHeader(key = "header_$key") {
             Text(
                 text = stringResource(titleRes),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier
+                    .fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
                     .padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 4.dp)
                     .semantics { heading() },
             )

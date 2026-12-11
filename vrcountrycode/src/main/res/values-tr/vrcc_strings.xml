@@ -13,4 +13,8 @@
     <string name="vrcc_status_valid">Numara geçerli</string>
     <string name="vrcc_status_invalid">%1$s için geçerli bir numara girin</string>
     <string name="vrcc_cd_clear">Numarayı temizle</string>
+    <string name="vrcc_status_too_short">Numara çok kısa</string>
+    <string name="vrcc_status_too_long">Numara çok uzun</string>
+    <string name="vrcc_status_not_mobile">Bir cep telefonu numarası girin</string>
+    <string name="vrcc_status_wrong_country">Bu numara %1$s numarasına benziyor</string>
 </resources>

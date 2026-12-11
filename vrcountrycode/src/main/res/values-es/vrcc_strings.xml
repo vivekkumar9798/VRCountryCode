@@ -13,4 +13,8 @@
     <string name="vrcc_status_valid">Correcto</string>
     <string name="vrcc_status_invalid">Introduce un número válido para %1$s</string>
     <string name="vrcc_cd_clear">Borrar número</string>
+    <string name="vrcc_status_too_short">El número es demasiado corto</string>
+    <string name="vrcc_status_too_long">El número es demasiado largo</string>
+    <string name="vrcc_status_not_mobile">Introduce un número de móvil</string>
+    <string name="vrcc_status_wrong_country">Parece un número de %1$s</string>
 </resources>

@@ -13,4 +13,8 @@
     <string name="vrcc_status_valid">Nomor valid</string>
     <string name="vrcc_status_invalid">Masukkan nomor yang valid untuk %1$s</string>
     <string name="vrcc_cd_clear">Hapus nomor</string>
+    <string name="vrcc_status_too_short">Nomor terlalu pendek</string>
+    <string name="vrcc_status_too_long">Nomor terlalu panjang</string>
+    <string name="vrcc_status_not_mobile">Masukkan nomor ponsel</string>
+    <string name="vrcc_status_wrong_country">Nomor ini sepertinya dari %1$s</string>
 </resources>

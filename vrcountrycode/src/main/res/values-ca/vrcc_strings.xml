@@ -13,4 +13,8 @@
     <string name="vrcc_status_valid">Correcte</string>
     <string name="vrcc_status_invalid">Introdueix un número vàlid per a %1$s</string>
     <string name="vrcc_cd_clear">Esborra el número</string>
+    <string name="vrcc_status_too_short">El número és massa curt</string>
+    <string name="vrcc_status_too_long">El número és massa llarg</string>
+    <string name="vrcc_status_not_mobile">Introdueix un número de mòbil</string>
+    <string name="vrcc_status_wrong_country">Sembla un número de %1$s</string>
 </resources>

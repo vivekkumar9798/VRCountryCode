@@ -11,6 +11,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/vivekkumar9798/VRCountryCode/actions/workflows/ci.yml"><img src="https://github.com/vivekkumar9798/VRCountryCode/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://jitpack.io/#vivekkumar9798/VRCountryCode"><img src="https://jitpack.io/v/vivekkumar9798/VRCountryCode.svg" alt="JitPack" /></a>
   <img src="https://img.shields.io/badge/minSdk-24-0B57D0" alt="minSdk 24" />
   <img src="https://img.shields.io/badge/compileSdk-37.1-0B57D0" alt="compileSdk 37.1" />
   <img src="https://img.shields.io/badge/Kotlin-2.5-7F52FF" alt="Kotlin 2.5" />
@@ -29,9 +31,11 @@
 ## Features
 
 - **Two ready-made components**: `VRPhoneInputLayout` for XML and `VRPhoneNumberField` for Compose. Each one bundles the picker, the number field, a clear button and a live status line.
-- **Material 3 bottom sheet** with search, plus Recent, Suggested and All countries sections. The selected country is marked with a tick.
+- **Material 3 bottom sheet** with search, plus Recent, Suggested and All countries sections. The selected country is marked with a tick. The XML sheet has an A to Z fast scroller and the Compose sheet has sticky section headers.
 - **Formats as you type** for every country (powered by libphonenumber). Backspace over a space, dash or bracket deletes the digit before it, so the user never gets stuck.
-- **Real validation**: a number must belong to the selected country. The optional mobile-only mode rejects landlines.
+- **Real validation with clear reasons**: a number must belong to the selected country, and the user is told why it is wrong (too short, too long, not a mobile number, or a number from another country). The optional mobile-only mode rejects landlines.
+- **Number type detection**: mobile, landline, toll free, VoIP, premium rate and more.
+- **Allow or block countries**: limit the list to the countries you serve, or hide the ones you do not. Recent, Suggested, paste detection and the default country all respect it.
 - **Auto country switch**: when a user types or pastes `+44 20...` or `0081...`, the country changes to match and the national part stays in the field.
 - **Google Phone Number Hint**: the user can fill in their own SIM number with one tap, no permissions needed.
 - **NANP aware**: Jamaica, Puerto Rico, Bahamas and the other `+1` countries are told apart by area code (`+1 876`, `+1 787`, ...).
@@ -160,6 +164,14 @@ val number: String? = binding.phoneInput.number
 
 `number` is in E.164 format (`+919876543210`), and it is `null` until the input is valid.
 
+To hide countries you do not serve:
+
+```xml
+<com.vr.countrycode.view.VRPhoneInputLayout
+    ...
+    app:vrcc_excludedCountries="KP,IR,SY" />
+```
+
 ## Quick start: Compose
 
 ```kotlin
@@ -180,7 +192,17 @@ fun LoginScreen() {
 }
 ```
 
-`PhoneNumberState` exposes `country`, `text`, `isValid`, `e164`, `selectCountry()`, `setNumber()` and `clear()`. It is saved with `rememberSaveable`.
+`PhoneNumberState` exposes `country`, `text`, `validation`, `isValid`, `e164`, `selectCountry()`, `setNumber()` and `clear()`. It is saved with `rememberSaveable`.
+
+To limit or hide countries:
+
+```kotlin
+val state = rememberPhoneNumberState(
+    defaultIso = "US",
+    onlyIsos = listOf("US", "CA", "MX"),
+    excludedIsos = listOf("MX"),
+)
+```
 
 To use just the picker:
 
@@ -227,6 +249,7 @@ picker.isValid
 | `vrcc_defaultNameCode` | string | detected | ISO code of the starting country, for example `IN` |
 | `vrcc_countryPreference` | string | | Comma separated ISO codes shown under "Suggested" |
 | `vrcc_customMasterCountries` | string | all | Limit the list to these ISO codes |
+| `vrcc_excludedCountries` | string | | Hide these ISO codes everywhere |
 | `vrcc_mobileOnly` | boolean | `false` | Accept mobile numbers only |
 | `vrcc_showRecentCountries` | boolean | `true` | Show the last 3 picked countries |
 | `vrcc_setCountryByTimeZone` | boolean | `true` | Use the time zone when SIM and network are unknown |
@@ -252,7 +275,7 @@ picker.isValid
 
 ### `VRPhoneInputLayout`
 
-It accepts `vrcc_defaultNameCode`, `vrcc_countryPreference`, `vrcc_customMasterCountries`, `vrcc_mobileOnly`, `vrcc_showRecentCountries`, `vrcc_keyboardAutoPopOnSearch` and `android:hint`, plus:
+It accepts `vrcc_defaultNameCode`, `vrcc_countryPreference`, `vrcc_customMasterCountries`, `vrcc_excludedCountries`, `vrcc_mobileOnly`, `vrcc_showRecentCountries`, `vrcc_keyboardAutoPopOnSearch` and `android:hint`, plus:
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|
@@ -267,6 +290,32 @@ It accepts `vrcc_defaultNameCode`, `vrcc_countryPreference`, `vrcc_customMasterC
 | `vrcc_inputBackgroundColor` | color | transparent | Fill color of the box |
 
 To give the phone number hint result to the right view after a rotation, set an `android:id` on `VRPhoneInputLayout`.
+
+## Validation details
+
+`validate()` tells you why a number is not accepted and what kind of number it is:
+
+```kotlin
+val result = PhoneNumberHelper.validate(context, "011 2345 6789", "IN", mobileOnly = true)
+
+result.status       // NOT_MOBILE
+result.kind         // FIXED_LINE
+result.isValid      // false
+result.e164         // null, set only when valid
+result.detectedIso  // for WRONG_COUNTRY, the country the number really belongs to
+```
+
+| `status` | Meaning |
+|---|---|
+| `EMPTY` | Nothing typed yet |
+| `TOO_SHORT` | Not enough digits |
+| `TOO_LONG` | Too many digits |
+| `NOT_MOBILE` | Valid, but not a mobile number in mobile-only mode |
+| `WRONG_COUNTRY` | Valid for another country, see `detectedIso` |
+| `INVALID` | Not a valid number |
+| `VALID` | Good to use |
+
+The same result is available as `VRPhoneInputLayout.validation`, `VRCountryCodePicker.validation` and `PhoneNumberState.validation`. The built-in status line already shows a translated message for each case, and it waits until the user has finished typing before it shows "too short".
 
 ## Helpers
 
@@ -298,7 +347,9 @@ The `app` module is a sample login screen. It has an XML and a Compose version o
 ./gradlew :vrcountrycode:connectedDebugAndroidTest   # needs a device or emulator
 ```
 
-The instrumented tests check every country code and NANP area code against libphonenumber. They also cover formatting, cursor position, validation, mobile-only mode, state restore, international paste and backspace over separators.
+The instrumented tests check every country code and NANP area code against libphonenumber. They also cover formatting, cursor position, every validation status, mobile-only mode, country exclusion, state restore, international paste and backspace over separators. Compose UI tests drive the real `VRPhoneNumberField`.
+
+CI runs the unit tests, lint and both builds on every push and pull request.
 
 ## Built with
 

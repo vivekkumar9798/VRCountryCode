@@ -17,4 +17,8 @@
     <string name="vrcc_status_valid">Looks good</string>
     <string name="vrcc_status_invalid">Enter a valid number for %1$s</string>
     <string name="vrcc_cd_clear">Clear number</string>
+    <string name="vrcc_status_too_short">Number is too short</string>
+    <string name="vrcc_status_too_long">Number is too long</string>
+    <string name="vrcc_status_not_mobile">Enter a mobile number</string>
+    <string name="vrcc_status_wrong_country">This looks like a number from %1$s</string>
 </resources>

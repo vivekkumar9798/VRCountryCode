@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.vr.countrycode.R
 import com.vr.countrycode.util.PhoneNumberHelper
+import com.vr.countrycode.util.ValidationMessages
 
 @Composable
 fun VRPhoneNumberField(
@@ -62,7 +63,9 @@ fun VRPhoneNumberField(
     val example = remember(state.country) { PhoneNumberHelper.exampleHint(context, state.country.iso) }
     val digitCount = PhoneNumberHelper.digitsOf(state.text).length
     val expectedLength = state.country.max.toIntOrNull() ?: Int.MAX_VALUE
-    val showError = !state.isEmpty && !state.isValid && (!focused || digitCount >= expectedLength)
+    val validation = state.validation
+    val showError = ValidationMessages.shouldShowError(validation, focused, digitCount, expectedLength)
+    val errorText = if (showError) ValidationMessages.errorMessage(context, validation, state.country) else null
 
     OutlinedTextField(
         value = state.textFieldValue,
@@ -77,6 +80,8 @@ fun VRPhoneNumberField(
                 onCountrySelected = state::selectCountry,
                 modifier = Modifier.padding(start = 8.dp),
                 preferredIsos = preferredIsos,
+                onlyIsos = state.onlyIsos,
+                excludedIsos = state.excludedIsos,
                 enabled = enabled,
             )
         },
@@ -95,7 +100,7 @@ fun VRPhoneNumberField(
                 Text(
                     text = when {
                         state.isValid -> stringResource(R.string.vrcc_status_valid)
-                        showError -> stringResource(R.string.vrcc_status_invalid, state.country.name)
+                        errorText != null -> errorText
                         else -> stringResource(R.string.vrcc_status_empty)
                     },
                     color = when {

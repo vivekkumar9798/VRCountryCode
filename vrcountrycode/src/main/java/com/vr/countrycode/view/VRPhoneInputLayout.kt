@@ -31,7 +31,9 @@ import com.vr.countrycode.R
 import com.vr.countrycode.databinding.VrccViewPhoneInputBinding
 import com.vr.countrycode.hint.PhoneNumberHintLauncher
 import com.vr.countrycode.model.Country
+import com.vr.countrycode.model.PhoneNumberValidation
 import com.vr.countrycode.util.PhoneNumberHelper
+import com.vr.countrycode.util.ValidationMessages
 
 class VRPhoneInputLayout @JvmOverloads constructor(
     context: Context,
@@ -84,6 +86,15 @@ class VRPhoneInputLayout @JvmOverloads constructor(
     val isValid: Boolean
         get() = picker.isValid
 
+    val validation: PhoneNumberValidation
+        get() = picker.validation
+
+    var excludedCountries: String?
+        get() = picker.excludedCountries
+        set(value) {
+            picker.excludedCountries = value
+        }
+
     var isMobileOnly: Boolean
         get() = picker.isMobileOnly
         set(value) {
@@ -126,6 +137,7 @@ class VRPhoneInputLayout @JvmOverloads constructor(
             }
             picker.countryPreference = getString(R.styleable.VRPhoneInputLayout_vrcc_countryPreference)
             picker.customMasterCountries = getString(R.styleable.VRPhoneInputLayout_vrcc_customMasterCountries)
+            picker.excludedCountries = getString(R.styleable.VRPhoneInputLayout_vrcc_excludedCountries)
             picker.isMobileOnly = getBoolean(R.styleable.VRPhoneInputLayout_vrcc_mobileOnly, false)
             picker.isRecentCountriesEnabled = getBoolean(R.styleable.VRPhoneInputLayout_vrcc_showRecentCountries, true)
             picker.isKeyboardAutoPopOnSearch = getBoolean(R.styleable.VRPhoneInputLayout_vrcc_keyboardAutoPopOnSearch, true)
@@ -240,12 +252,13 @@ class VRPhoneInputLayout @JvmOverloads constructor(
     }
 
     private fun render() {
-        val hasText = PhoneNumberHelper.digitsOf(editText.text).isNotEmpty()
-        val valid = hasText && picker.isValid
+        val digits = PhoneNumberHelper.digitsOf(editText.text).length
+        val hasText = digits > 0
+        val result = picker.validation
+        val valid = result.isValid
         val focused = editText.hasFocus()
         val expectedLength = picker.selectedCountry?.max?.toIntOrNull() ?: Int.MAX_VALUE
-        val showError = hasText && !valid &&
-            (!focused || PhoneNumberHelper.digitsOf(editText.text).length >= expectedLength)
+        val showError = ValidationMessages.shouldShowError(result, focused, digits, expectedLength)
 
         binding.vrccClearBtn.isVisible = hasText && isEnabled
 
@@ -257,10 +270,13 @@ class VRPhoneInputLayout @JvmOverloads constructor(
         val strokeWidth = resources.getDimensionPixelSize(if (focused || showError) R.dimen.vrcc_stroke_focused else R.dimen.vrcc_stroke)
         boxBackground.setStroke(strokeWidth, stroke)
 
-        val countryName = picker.selectedCountry?.name.orEmpty()
         when {
             valid -> setStatus(context.getString(R.string.vrcc_status_valid), R.drawable.vrcc_ic_check_circle, validColor)
-            showError -> setStatus(context.getString(R.string.vrcc_status_invalid, countryName), R.drawable.vrcc_ic_error, errorColor)
+            showError -> setStatus(
+                ValidationMessages.errorMessage(context, result, picker.selectedCountry),
+                R.drawable.vrcc_ic_error,
+                errorColor,
+            )
             else -> setStatus(context.getString(R.string.vrcc_status_empty), R.drawable.vrcc_ic_info, neutralColor)
         }
         val current = number to valid

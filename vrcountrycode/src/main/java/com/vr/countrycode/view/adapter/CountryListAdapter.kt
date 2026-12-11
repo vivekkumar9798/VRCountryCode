@@ -5,12 +5,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.BaseAdapter
+import android.widget.SectionIndexer
 import androidx.annotation.StringRes
 import androidx.core.view.isVisible
 import com.vr.countrycode.R
 import com.vr.countrycode.databinding.VrccItemCountryBinding
 import com.vr.countrycode.databinding.VrccItemHeaderBinding
 import com.vr.countrycode.model.Country
+import java.text.Normalizer
+import java.util.Locale
 
 internal sealed interface CountryListItem {
     data class Item(val country: Country) : CountryListItem
@@ -22,13 +25,48 @@ internal class CountryListAdapter(
     private val selectedIso: String?,
     private val typeface: Typeface?,
     private val textColor: Int?,
-) : BaseAdapter() {
+) : BaseAdapter(), SectionIndexer {
 
     private var items: List<CountryListItem> = emptyList()
+    private var sections: Array<String> = emptyArray()
+    private var sectionStarts: IntArray = IntArray(0)
 
     fun submit(newItems: List<CountryListItem>) {
         items = newItems
+        buildSections()
         notifyDataSetChanged()
+    }
+
+    private fun buildSections() {
+        val lastHeader = items.indexOfLast { it is CountryListItem.Header }
+        val letters = ArrayList<String>()
+        val starts = ArrayList<Int>()
+        items.forEachIndexed { index, item ->
+            if (index <= lastHeader || item !is CountryListItem.Item) return@forEachIndexed
+            val letter = indexLetter(item.country.name)
+            if (letters.lastOrNull() != letter) {
+                letters += letter
+                starts += index
+            }
+        }
+        sections = letters.toTypedArray()
+        sectionStarts = starts.toIntArray()
+    }
+
+    private fun indexLetter(name: String): String {
+        val first = name.trim().firstOrNull() ?: return "#"
+        val plain = Normalizer.normalize(first.toString(), Normalizer.Form.NFD).firstOrNull() ?: first
+        return if (plain.isLetter()) plain.toString().uppercase(Locale.getDefault()) else "#"
+    }
+
+    override fun getSections(): Array<String> = sections
+
+    override fun getPositionForSection(sectionIndex: Int): Int =
+        sectionStarts.getOrElse(sectionIndex.coerceIn(0, (sectionStarts.size - 1).coerceAtLeast(0))) { 0 }
+
+    override fun getSectionForPosition(position: Int): Int {
+        val index = sectionStarts.indexOfLast { it <= position }
+        return index.coerceAtLeast(0)
     }
 
     override fun getCount(): Int = items.size

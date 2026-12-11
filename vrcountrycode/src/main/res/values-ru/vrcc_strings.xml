@@ -13,4 +13,8 @@
     <string name="vrcc_status_valid">Номер верный</string>
     <string name="vrcc_status_invalid">Введите правильный номер для страны %1$s</string>
     <string name="vrcc_cd_clear">Очистить номер</string>
+    <string name="vrcc_status_too_short">Номер слишком короткий</string>
+    <string name="vrcc_status_too_long">Номер слишком длинный</string>
+    <string name="vrcc_status_not_mobile">Введите номер мобильного телефона</string>
+    <string name="vrcc_status_wrong_country">Похоже, это номер из страны %1$s</string>
 </resources>

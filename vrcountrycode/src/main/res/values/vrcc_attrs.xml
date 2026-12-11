@@ -6,6 +6,7 @@
         <attr name="vrcc_defaultNameCode" format="string" />
         <attr name="vrcc_countryPreference" format="string" />
         <attr name="vrcc_customMasterCountries" format="string" />
+        <attr name="vrcc_excludedCountries" format="string" />
         <attr name="vrcc_textColor" format="color" />
         <attr name="vrcc_textSize" format="dimension" />
         <attr name="vrcc_textFont" format="string" />
@@ -34,6 +35,7 @@
         <attr name="vrcc_defaultNameCode" />
         <attr name="vrcc_countryPreference" />
         <attr name="vrcc_customMasterCountries" />
+        <attr name="vrcc_excludedCountries" />
         <attr name="vrcc_mobileOnly" />
         <attr name="vrcc_showRecentCountries" />
         <attr name="vrcc_keyboardAutoPopOnSearch" />

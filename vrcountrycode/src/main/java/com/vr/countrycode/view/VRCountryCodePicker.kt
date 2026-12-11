@@ -28,12 +28,14 @@ import androidx.core.widget.ImageViewCompat
 import com.vr.countrycode.R
 import com.vr.countrycode.databinding.VrccViewPickerBinding
 import com.vr.countrycode.model.Country
+import com.vr.countrycode.model.PhoneNumberValidation
 import com.vr.countrycode.util.CountryUtils
 import com.vr.countrycode.util.InternationalNumber
 import com.vr.countrycode.util.PhoneNumberFormatWatcher
 import com.vr.countrycode.util.PhoneNumberHelper
 import io.michaelrocks.libphonenumber.android.PhoneNumberUtil
 import io.michaelrocks.libphonenumber.android.Phonenumber
+import java.util.Locale
 
 class VRCountryCodePicker @JvmOverloads constructor(
     context: Context,
@@ -75,6 +77,15 @@ class VRCountryCodePicker @JvmOverloads constructor(
             field = value
             preferredCountries = CountryUtils.parseIsoList(context, value)
         }
+
+    var excludedCountries: String? = null
+        set(value) {
+            field = value
+            excludedIsos = value.orEmpty().split(',').map { it.trim().lowercase(Locale.ROOT) }.filter { it.isNotEmpty() }.toSet()
+            selectedCountry?.takeIf { !isCountryAllowed(it) }?.let { availableCountries().firstOrNull()?.let(::selectCountry) }
+        }
+
+    private var excludedIsos: Set<String> = emptySet()
 
     var customMasterCountries: String? = null
 
@@ -234,6 +245,13 @@ class VRCountryCodePicker @JvmOverloads constructor(
             return PhoneNumberHelper.parse(context, number, iso)
         }
 
+    val validation: PhoneNumberValidation
+        get() {
+            val text = registeredPhoneNumberView?.text ?: return PhoneNumberValidation.EMPTY
+            val iso = selectedCountry?.iso ?: return PhoneNumberValidation.EMPTY
+            return PhoneNumberHelper.validate(context, text, iso, isMobileOnly)
+        }
+
     val isValid: Boolean
         get() {
             val parsed = phoneNumber ?: return false
@@ -265,6 +283,7 @@ class VRCountryCodePicker @JvmOverloads constructor(
         context.withStyledAttributes(attrs, R.styleable.VRCountryCodePicker, defStyleAttr) {
             xmlDefaultIso = getString(R.styleable.VRCountryCodePicker_vrcc_defaultNameCode)
             customMasterCountries = getString(R.styleable.VRCountryCodePicker_vrcc_customMasterCountries)
+            excludedCountries = getString(R.styleable.VRCountryCodePicker_vrcc_excludedCountries)
             countryPreference = getString(R.styleable.VRCountryCodePicker_vrcc_countryPreference)
 
             hideNameCode = getBoolean(R.styleable.VRCountryCodePicker_vrcc_hideNameCode, false)
@@ -312,8 +331,9 @@ class VRCountryCodePicker @JvmOverloads constructor(
                 ?.let(::setArrowSizePx)
         }
 
-        val initial = CountryUtils.getByIso(context, xmlDefaultIso)
+        val candidate = CountryUtils.getByIso(context, xmlDefaultIso)
             ?: CountryUtils.detectCountry(context, isCountryByTimeZoneEnabled)
+        val initial = candidate.takeIf(::isCountryAllowed) ?: availableCountries().firstOrNull() ?: candidate
         defaultCountry = initial
         selectCountry(initial)
     }
@@ -329,8 +349,20 @@ class VRCountryCodePicker @JvmOverloads constructor(
     }
 
     fun setCountryForNameCode(iso: String) {
-        (CountryUtils.getByIso(context, iso) ?: defaultCountry)?.let(::selectCountry)
+        (CountryUtils.getByIso(context, iso)?.takeIf(::isCountryAllowed) ?: defaultCountry)?.let(::selectCountry)
     }
+
+    fun isCountryAllowed(country: Country): Boolean {
+        if (country.iso in excludedIsos) return false
+        val master = customMasterCountries
+        if (master.isNullOrBlank()) return true
+        return CountryUtils.parseIsoList(context, master).any { it.iso == country.iso }
+    }
+
+    fun availableCountries(): List<Country> =
+        CountryUtils.parseIsoList(context, customMasterCountries)
+            .ifEmpty { CountryUtils.getAllCountries(context) }
+            .filter { it.iso !in excludedIsos }
 
     fun setCountryForPhoneCode(phoneCode: Int) {
         (CountryUtils.getByPhoneCode(context, phoneCode.toString(), preferredCountries) ?: defaultCountry)
@@ -368,12 +400,10 @@ class VRCountryCodePicker @JvmOverloads constructor(
 
     fun showCountryPicker() {
         if (pickerSheet?.isShowing == true) return
-        val masterList = CountryUtils.parseIsoList(context, customMasterCountries)
-            .ifEmpty { CountryUtils.getAllCountries(context) }
         val config = CountryPickerConfig(
-            countries = masterList,
-            preferred = preferredCountries,
-            recent = if (isRecentCountriesEnabled) CountryUtils.getRecentCountries(context) else emptyList(),
+            countries = availableCountries(),
+            preferred = preferredCountries.filter(::isCountryAllowed),
+            recent = if (isRecentCountriesEnabled) CountryUtils.getRecentCountries(context).filter(::isCountryAllowed) else emptyList(),
             selectedIso = selectedCountry?.iso,
             showSearch = isSelectionDialogShowSearch,
             showPhoneCode = !hidePhoneCode,
@@ -480,6 +510,7 @@ class VRCountryCodePicker @JvmOverloads constructor(
     private fun onInternationalNumber(number: InternationalNumber) {
         mainHandler.post {
             val country = CountryUtils.getByIso(context, number.iso) ?: return@post
+            if (!isCountryAllowed(country)) return@post
             selectCountry(country)
             registeredPhoneNumberView?.let { view ->
                 view.text = number.nationalNumber

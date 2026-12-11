@@ -1,6 +1,9 @@
 package com.vr.countrycode.util
 
 import android.content.Context
+import com.vr.countrycode.model.PhoneNumberKind
+import com.vr.countrycode.model.PhoneNumberStatus
+import com.vr.countrycode.model.PhoneNumberValidation
 import io.michaelrocks.libphonenumber.android.NumberParseException
 import io.michaelrocks.libphonenumber.android.PhoneNumberUtil
 import io.michaelrocks.libphonenumber.android.PhoneNumberUtil.PhoneNumberType
@@ -50,6 +53,65 @@ object PhoneNumberHelper {
         val util = util(context)
         if (!util.isValidNumberForRegion(number, iso.uppercase(Locale.ROOT))) return false
         return !mobileOnly || util.getNumberType(number) in MOBILE_TYPES
+    }
+
+    @JvmStatic
+    @JvmOverloads
+    fun validate(context: Context, number: CharSequence, iso: String, mobileOnly: Boolean = false): PhoneNumberValidation {
+        if (digitsOf(number).isEmpty()) return PhoneNumberValidation.EMPTY
+        val util = util(context)
+        val region = iso.uppercase(Locale.ROOT)
+        val parsed = try {
+            util.parse(number.toString(), region)
+        } catch (e: NumberParseException) {
+            val status = when (e.errorType) {
+                NumberParseException.ErrorType.TOO_SHORT_NSN,
+                NumberParseException.ErrorType.TOO_SHORT_AFTER_IDD -> PhoneNumberStatus.TOO_SHORT
+                NumberParseException.ErrorType.TOO_LONG -> PhoneNumberStatus.TOO_LONG
+                else -> PhoneNumberStatus.INVALID
+            }
+            return PhoneNumberValidation(status)
+        }
+        val kind = kindOf(util.getNumberType(parsed))
+        if (util.isValidNumberForRegion(parsed, region)) {
+            val mobile = kind == PhoneNumberKind.MOBILE || kind == PhoneNumberKind.FIXED_LINE_OR_MOBILE
+            return if (mobileOnly && !mobile) {
+                PhoneNumberValidation(PhoneNumberStatus.NOT_MOBILE, kind)
+            } else {
+                PhoneNumberValidation(
+                    PhoneNumberStatus.VALID,
+                    kind,
+                    util.format(parsed, PhoneNumberUtil.PhoneNumberFormat.E164),
+                    region.lowercase(Locale.ROOT),
+                )
+            }
+        }
+        if (util.isValidNumber(parsed)) {
+            val other = util.getRegionCodeForNumber(parsed)?.lowercase(Locale.ROOT)
+            return PhoneNumberValidation(PhoneNumberStatus.WRONG_COUNTRY, kind, detectedIso = other)
+        }
+        val status = when (util.isPossibleNumberWithReason(parsed)) {
+            PhoneNumberUtil.ValidationResult.TOO_SHORT -> PhoneNumberStatus.TOO_SHORT
+            PhoneNumberUtil.ValidationResult.TOO_LONG -> PhoneNumberStatus.TOO_LONG
+            else -> PhoneNumberStatus.INVALID
+        }
+        return PhoneNumberValidation(status, kind)
+    }
+
+    @JvmStatic
+    fun kindOf(type: PhoneNumberType): PhoneNumberKind = when (type) {
+        PhoneNumberType.MOBILE -> PhoneNumberKind.MOBILE
+        PhoneNumberType.FIXED_LINE -> PhoneNumberKind.FIXED_LINE
+        PhoneNumberType.FIXED_LINE_OR_MOBILE -> PhoneNumberKind.FIXED_LINE_OR_MOBILE
+        PhoneNumberType.TOLL_FREE -> PhoneNumberKind.TOLL_FREE
+        PhoneNumberType.PREMIUM_RATE -> PhoneNumberKind.PREMIUM_RATE
+        PhoneNumberType.SHARED_COST -> PhoneNumberKind.SHARED_COST
+        PhoneNumberType.VOIP -> PhoneNumberKind.VOIP
+        PhoneNumberType.PERSONAL_NUMBER -> PhoneNumberKind.PERSONAL_NUMBER
+        PhoneNumberType.PAGER -> PhoneNumberKind.PAGER
+        PhoneNumberType.UAN -> PhoneNumberKind.UAN
+        PhoneNumberType.VOICEMAIL -> PhoneNumberKind.VOICEMAIL
+        else -> PhoneNumberKind.UNKNOWN
     }
 
     @JvmStatic

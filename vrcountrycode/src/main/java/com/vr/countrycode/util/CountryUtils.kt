@@ -72,6 +72,18 @@ object CountryUtils {
     }.getOrNull()?.takeIf { it.isNotBlank() && !it.equals(iso, ignoreCase = true) }
 
     @JvmStatic
+    @JvmOverloads
+    fun filterCountries(
+        countries: List<Country>,
+        onlyIsos: Collection<String> = emptyList(),
+        excludedIsos: Collection<String> = emptyList(),
+    ): List<Country> {
+        val only = onlyIsos.mapTo(HashSet()) { it.trim().lowercase(Locale.ROOT) }
+        val excluded = excludedIsos.mapTo(HashSet()) { it.trim().lowercase(Locale.ROOT) }
+        return countries.filter { (only.isEmpty() || it.iso in only) && it.iso !in excluded }
+    }
+
+    @JvmStatic
     fun getByIso(context: Context, iso: String?): Country? {
         if (iso.isNullOrBlank()) return null
         return getAllCountries(context).firstOrNull { it.iso.equals(iso.trim(), ignoreCase = true) }

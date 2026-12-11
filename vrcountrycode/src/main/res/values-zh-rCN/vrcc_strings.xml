@@ -13,4 +13,8 @@
     <string name="vrcc_status_valid">号码有效</string>
     <string name="vrcc_status_invalid">请输入有效的%1$s号码</string>
     <string name="vrcc_cd_clear">清除号码</string>
+    <string name="vrcc_status_too_short">号码太短</string>
+    <string name="vrcc_status_too_long">号码太长</string>
+    <string name="vrcc_status_not_mobile">请输入手机号码</string>
+    <string name="vrcc_status_wrong_country">这似乎是%1$s的号码</string>
 </resources>

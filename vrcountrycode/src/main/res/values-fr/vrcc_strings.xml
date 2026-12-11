@@ -13,4 +13,8 @@
     <string name="vrcc_status_valid">Numéro valide</string>
     <string name="vrcc_status_invalid">Saisissez un numéro valide pour %1$s</string>
     <string name="vrcc_cd_clear">Effacer le numéro</string>
+    <string name="vrcc_status_too_short">Le numéro est trop court</string>
+    <string name="vrcc_status_too_long">Le numéro est trop long</string>
+    <string name="vrcc_status_not_mobile">Saisissez un numéro de mobile</string>
+    <string name="vrcc_status_wrong_country">Ce numéro semble provenir de : %1$s</string>
 </resources>

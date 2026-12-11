@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import com.vr.countrycode.model.Country
+import com.vr.countrycode.model.PhoneNumberValidation
 import com.vr.countrycode.util.CountryUtils
 import com.vr.countrycode.util.PhoneNumberHelper
 
@@ -22,6 +23,8 @@ class PhoneNumberState internal constructor(
     initialCountry: Country,
     initialText: String,
     val mobileOnly: Boolean,
+    val onlyIsos: List<String> = emptyList(),
+    val excludedIsos: List<String> = emptyList(),
 ) {
     private val appContext = context.applicationContext
 
@@ -36,13 +39,18 @@ class PhoneNumberState internal constructor(
 
     val isEmpty: Boolean by derivedStateOf { PhoneNumberHelper.digitsOf(text).isEmpty() }
 
-    val isValid: Boolean by derivedStateOf {
-        PhoneNumberHelper.isValid(appContext, text, country.iso, mobileOnly)
+    val validation: PhoneNumberValidation by derivedStateOf {
+        PhoneNumberHelper.validate(appContext, text, country.iso, mobileOnly)
     }
 
-    val e164: String? by derivedStateOf {
-        if (isValid) PhoneNumberHelper.formatE164(appContext, text, country.iso) else null
-    }
+    val isValid: Boolean
+        get() = validation.isValid
+
+    val e164: String?
+        get() = validation.e164
+
+    fun isAllowed(candidate: Country): Boolean =
+        CountryUtils.filterCountries(listOf(candidate), onlyIsos, excludedIsos).isNotEmpty()
 
     fun selectCountry(newCountry: Country) {
         country = newCountry
@@ -63,7 +71,7 @@ class PhoneNumberState internal constructor(
             }
         }
         PhoneNumberHelper.detectInternational(appContext, value.text)?.let { detected ->
-            CountryUtils.getByIso(appContext, detected.iso)?.let { found ->
+            CountryUtils.getByIso(appContext, detected.iso)?.takeIf(::isAllowed)?.let { found ->
                 country = found
                 setFormatted(detected.nationalNumber, detected.nationalNumber.length)
                 return
@@ -86,13 +94,24 @@ class PhoneNumberState internal constructor(
     }
 
     companion object {
-        internal fun saver(context: Context, mobileOnly: Boolean) = listSaver<PhoneNumberState, String>(
+        internal fun saver(
+            context: Context,
+            mobileOnly: Boolean,
+            onlyIsos: List<String>,
+            excludedIsos: List<String>,
+        ) = listSaver<PhoneNumberState, String>(
             save = { listOf(it.country.iso, it.text) },
             restore = { saved ->
                 val country = CountryUtils.getByIso(context, saved[0]) ?: CountryUtils.detectCountry(context)
-                PhoneNumberState(context, country, saved[1], mobileOnly)
+                PhoneNumberState(context, country, saved[1], mobileOnly, onlyIsos, excludedIsos)
             },
         )
+
+        internal fun initialCountry(context: Context, defaultIso: String?, onlyIsos: List<String>, excludedIsos: List<String>): Country {
+            val candidate = CountryUtils.getByIso(context, defaultIso) ?: CountryUtils.detectCountry(context)
+            val allowed = CountryUtils.filterCountries(CountryUtils.getAllCountries(context), onlyIsos, excludedIsos)
+            return candidate.takeIf { c -> allowed.any { it.iso == c.iso } } ?: allowed.firstOrNull() ?: candidate
+        }
     }
 }
 
@@ -101,11 +120,18 @@ fun rememberPhoneNumberState(
     defaultIso: String? = null,
     mobileOnly: Boolean = false,
     initialNumber: String = "",
+    onlyIsos: List<String> = emptyList(),
+    excludedIsos: List<String> = emptyList(),
 ): PhoneNumberState {
     val context = LocalContext.current
-    return rememberSaveable(mobileOnly, saver = PhoneNumberState.saver(context, mobileOnly)) {
-        val country = CountryUtils.getByIso(context, defaultIso) ?: CountryUtils.detectCountry(context)
-        PhoneNumberState(context, country, "", mobileOnly).also {
+    return rememberSaveable(
+        mobileOnly,
+        onlyIsos,
+        excludedIsos,
+        saver = PhoneNumberState.saver(context, mobileOnly, onlyIsos, excludedIsos),
+    ) {
+        val country = PhoneNumberState.initialCountry(context, defaultIso, onlyIsos, excludedIsos)
+        PhoneNumberState(context, country, "", mobileOnly, onlyIsos, excludedIsos).also {
             if (initialNumber.isNotBlank()) it.setNumber(initialNumber)
         }
     }
