@@ -80,7 +80,7 @@ Add the dependency:
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.vivekkumar9798:VRCountryCode:1.0.0")
+    implementation("com.github.vivekkumar9798:VRCountryCode:1.1.0")
 }
 ```
 
@@ -88,7 +88,7 @@ Or with a version catalog:
 
 ```toml
 [versions]
-vrcountrycode = "1.0.0"
+vrcountrycode = "1.1.0"
 
 [libraries]
 vrcountrycode = { module = "com.github.vivekkumar9798:VRCountryCode", version.ref = "vrcountrycode" }
@@ -131,7 +131,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.vr:vrcountrycode:1.0.0")
+    implementation("com.vr:vrcountrycode:1.1.0")
 }
 ```
 

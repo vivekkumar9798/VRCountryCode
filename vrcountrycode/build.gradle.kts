@@ -64,7 +64,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = providers.gradleProperty("vrccGroup").getOrElse("com.vr")
             artifactId = providers.gradleProperty("vrccArtifact").getOrElse("vrcountrycode")
-            version = providers.gradleProperty("vrccVersion").getOrElse("1.0.0")
+            version = providers.gradleProperty("vrccVersion").getOrElse("1.1.0")
             afterEvaluate {
                 from(components["release"])
             }
