@@ -28,13 +28,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      - name: Build, unit tests and lint
+      - name: Build, unit tests, lint and API check
         run: >
           ./gradlew
-          :vrcountrycode:testDebugUnitTest
-          :vrcountrycode:lintDebug
+          testDebugUnitTest
+          lintDebug
+          apiCheck
           :vrcountrycode:assembleRelease
-          :app:lintDebug
           :app:assembleDebug
 
       - name: Upload reports
@@ -43,8 +43,7 @@ jobs:
         with:
           name: reports
           path: |
-            vrcountrycode/build/reports
-            app/build/reports
+            **/build/reports
 
   instrumented:
     name: Device tests (API ${{ matrix.api-level }})

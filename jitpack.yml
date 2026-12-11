@@ -1,4 +1,4 @@
 jdk:
   - openjdk17
 install:
-  - ./gradlew :vrcountrycode:publishReleasePublicationToMavenLocal -PvrccGroup=com.github.vivekkumar9798 -PvrccArtifact=VRCountryCode -PvrccVersion=$VERSION --no-configuration-cache
+  - ./gradlew publishReleasePublicationToMavenLocal -PvrccGroup=com.github.vivekkumar9798.VRCountryCode -PvrccVersion=$VERSION --no-configuration-cache

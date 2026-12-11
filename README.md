@@ -183,6 +183,8 @@ fun LoginScreen() {
         state = state,
         preferredIsos = listOf("IN", "US", "GB", "AE"),
         enablePhoneNumberHint = true,
+        placeholder = "Enter mobile number",
+        showExampleNumber = false,
         onDone = { state.e164?.let(::sendOtp) },
     )
 
@@ -253,7 +255,8 @@ picker.isValid
 | `vrcc_mobileOnly` | boolean | `false` | Accept mobile numbers only |
 | `vrcc_showRecentCountries` | boolean | `true` | Show the last 3 picked countries |
 | `vrcc_setCountryByTimeZone` | boolean | `true` | Use the time zone when SIM and network are unknown |
-| `vrcc_enableHint` | boolean | `true` | Show an example number for the selected country |
+| `vrcc_enableHint` | boolean | `true` | Show a placeholder in the empty number field ("Enter mobile number") |
+| `vrcc_showExampleNumber` | boolean | `false` | Show an example number for the selected country as the placeholder instead |
 | `vrcc_enablePhoneAutoFormatter` | boolean | `true` | Format while typing |
 | `vrcc_keyboardAutoPopOnSearch` | boolean | `false` | Open the keyboard when the sheet opens |
 | `vrcc_selectionDialogShowSearch` | boolean | `true` | Show the search field in the sheet |
@@ -275,7 +278,7 @@ picker.isValid
 
 ### `VRPhoneInputLayout`
 
-It accepts `vrcc_defaultNameCode`, `vrcc_countryPreference`, `vrcc_customMasterCountries`, `vrcc_excludedCountries`, `vrcc_mobileOnly`, `vrcc_showRecentCountries`, `vrcc_keyboardAutoPopOnSearch` and `android:hint`, plus:
+It accepts `vrcc_defaultNameCode`, `vrcc_countryPreference`, `vrcc_customMasterCountries`, `vrcc_excludedCountries`, `vrcc_mobileOnly`, `vrcc_showExampleNumber`, `vrcc_showRecentCountries`, `vrcc_keyboardAutoPopOnSearch` and `android:hint`, plus:
 
 | Attribute | Type | Default | Description |
 |---|---|---|---|

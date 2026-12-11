@@ -1,0 +1,6 @@
+public final class com.vr.countrycode.hint.PlayServicesPhoneNumberHintProvider : com.vr.countrycode.hint.PhoneNumberHintProvider {
+  public fun <init> ()V
+  public fun readResult (Landroid/content/Context;Landroid/content/Intent;)Ljava/lang/String;
+  public fun requestHint (Landroid/content/Context;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V
+  public static final field TAG Ljava/lang/String;
+}

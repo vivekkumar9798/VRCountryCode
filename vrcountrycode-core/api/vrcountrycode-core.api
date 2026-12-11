@@ -1,0 +1,181 @@
+public final class com.vr.countrycode.data.CountryDataKt {
+}
+
+public abstract interface com.vr.countrycode.hint.PhoneNumberHintProvider {
+  public abstract fun readResult (Landroid/content/Context;Landroid/content/Intent;)Ljava/lang/String;
+  public abstract fun requestHint (Landroid/content/Context;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V
+  public static final field Companion Lcom/vr/countrycode/hint/PhoneNumberHintProvider$Companion;
+  public static fun current ()Lcom/vr/countrycode/hint/PhoneNumberHintProvider;
+  public static fun install (Lcom/vr/countrycode/hint/PhoneNumberHintProvider;)V
+  public static fun isAvailable ()Z
+}
+
+public final class com.vr.countrycode.hint.PhoneNumberHintProvider$Companion {
+  public final fun current ()Lcom/vr/countrycode/hint/PhoneNumberHintProvider;
+  public final fun install (Lcom/vr/countrycode/hint/PhoneNumberHintProvider;)V
+  public final fun isAvailable ()Z
+}
+
+public final class com.vr.countrycode.model.Country {
+  public final fun component1 ()Ljava/lang/String;
+  public final fun component2 ()Ljava/lang/String;
+  public final fun component3 ()Ljava/lang/String;
+  public final fun component4 ()Ljava/lang/String;
+  public final fun component5 ()Ljava/lang/String;
+  public final fun component6 ()Ljava/lang/String;
+  public final fun component7 ()Ljava/lang/String;
+  public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/vr/countrycode/model/Country;
+  public final fun getAreaCode ()Ljava/lang/String;
+  public final fun getDialPrefix ()Ljava/lang/String;
+  public final fun getEnglishName ()Ljava/lang/String;
+  public final fun getFlag ()Ljava/lang/String;
+  public final fun getIso ()Ljava/lang/String;
+  public final fun getIsoUpper ()Ljava/lang/String;
+  public final fun getMax ()Ljava/lang/String;
+  public final fun getMin ()Ljava/lang/String;
+  public final fun getName ()Ljava/lang/String;
+  public final fun getPhoneCode ()Ljava/lang/String;
+  public final fun getPhoneCodeWithPlus ()Ljava/lang/String;
+  public final fun matches (Ljava/lang/String;)Z
+  public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  public fun equals (Ljava/lang/Object;)Z
+  public fun hashCode ()I
+  public fun toString ()Ljava/lang/String;
+  public static final field REGIONAL_INDICATOR_A I
+}
+
+public final enum class com.vr.countrycode.model.PhoneNumberKind {
+  public static final field FIXED_LINE Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field FIXED_LINE_OR_MOBILE Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field MOBILE Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field PAGER Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field PERSONAL_NUMBER Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field PREMIUM_RATE Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field SHARED_COST Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field TOLL_FREE Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field UAN Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field UNKNOWN Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field VOICEMAIL Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final field VOIP Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static fun getEntries ()Lkotlin/enums/EnumEntries;
+  public static fun valueOf (Ljava/lang/String;)Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static fun values ()[Lcom/vr/countrycode/model/PhoneNumberKind;
+}
+
+public final enum class com.vr.countrycode.model.PhoneNumberStatus {
+  public static final field EMPTY Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static final field INVALID Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static final field NOT_MOBILE Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static final field TOO_LONG Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static final field TOO_SHORT Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static final field VALID Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static final field WRONG_COUNTRY Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static fun getEntries ()Lkotlin/enums/EnumEntries;
+  public static fun valueOf (Ljava/lang/String;)Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public static fun values ()[Lcom/vr/countrycode/model/PhoneNumberStatus;
+}
+
+public final class com.vr.countrycode.model.PhoneNumberValidation {
+  public final fun component1 ()Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public final fun component2 ()Lcom/vr/countrycode/model/PhoneNumberKind;
+  public final fun component3 ()Ljava/lang/String;
+  public final fun component4 ()Ljava/lang/String;
+  public final fun copy (Lcom/vr/countrycode/model/PhoneNumberStatus;Lcom/vr/countrycode/model/PhoneNumberKind;Ljava/lang/String;Ljava/lang/String;)Lcom/vr/countrycode/model/PhoneNumberValidation;
+  public final fun getDetectedIso ()Ljava/lang/String;
+  public final fun getE164 ()Ljava/lang/String;
+  public final fun getKind ()Lcom/vr/countrycode/model/PhoneNumberKind;
+  public final fun getStatus ()Lcom/vr/countrycode/model/PhoneNumberStatus;
+  public final fun isDefinitelyWrong ()Z
+  public final fun isValid ()Z
+  public fun <init> (Lcom/vr/countrycode/model/PhoneNumberStatus;Lcom/vr/countrycode/model/PhoneNumberKind;Ljava/lang/String;Ljava/lang/String;)V
+  public fun equals (Ljava/lang/Object;)Z
+  public fun hashCode ()I
+  public fun toString ()Ljava/lang/String;
+  public static final field Companion Lcom/vr/countrycode/model/PhoneNumberValidation$Companion;
+  public static final field EMPTY Lcom/vr/countrycode/model/PhoneNumberValidation;
+}
+
+public final class com.vr.countrycode.model.PhoneNumberValidation$Companion {
+}
+
+public final class com.vr.countrycode.util.CountryUtils {
+  public static final field INSTANCE Lcom/vr/countrycode/util/CountryUtils;
+  public static final fun addRecentCountry (Landroid/content/Context;Lcom/vr/countrycode/model/Country;)V
+  public static final fun clearRecentCountries (Landroid/content/Context;)V
+  public static final fun detectCountry (Landroid/content/Context;)Lcom/vr/countrycode/model/Country;
+  public static final fun detectCountry (Landroid/content/Context;Z)Lcom/vr/countrycode/model/Country;
+  public static final fun filterCountries (Ljava/util/List;)Ljava/util/List;
+  public static final fun filterCountries (Ljava/util/List;Ljava/util/Collection;)Ljava/util/List;
+  public static final fun filterCountries (Ljava/util/List;Ljava/util/Collection;Ljava/util/Collection;)Ljava/util/List;
+  public static final fun getAllCountries (Landroid/content/Context;)Ljava/util/List;
+  public static final fun getByIso (Landroid/content/Context;Ljava/lang/String;)Lcom/vr/countrycode/model/Country;
+  public static final fun getByNumber (Landroid/content/Context;Ljava/lang/String;)Lcom/vr/countrycode/model/Country;
+  public static final fun getByNumber (Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)Lcom/vr/countrycode/model/Country;
+  public static final fun getByPhoneCode (Landroid/content/Context;Ljava/lang/String;)Lcom/vr/countrycode/model/Country;
+  public static final fun getByPhoneCode (Landroid/content/Context;Ljava/lang/String;Ljava/util/List;)Lcom/vr/countrycode/model/Country;
+  public static final fun getCountryIsosByTimeZone (Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
+  public static final fun getRecentCountries (Landroid/content/Context;)Ljava/util/List;
+  public static final fun parseIsoList (Landroid/content/Context;Ljava/lang/String;)Ljava/util/List;
+  public static final fun preload (Landroid/content/Context;)V
+}
+
+public final class com.vr.countrycode.util.FormattedNumber {
+  public final fun component1 ()Ljava/lang/String;
+  public final fun component2 ()I
+  public final fun copy (Ljava/lang/String;I)Lcom/vr/countrycode/util/FormattedNumber;
+  public final fun getCursor ()I
+  public final fun getText ()Ljava/lang/String;
+  public fun <init> (Ljava/lang/String;I)V
+  public fun equals (Ljava/lang/Object;)Z
+  public fun hashCode ()I
+  public fun toString ()Ljava/lang/String;
+}
+
+public final class com.vr.countrycode.util.InternationalNumber {
+  public final fun component1 ()Ljava/lang/String;
+  public final fun component2 ()Ljava/lang/String;
+  public final fun copy (Ljava/lang/String;Ljava/lang/String;)Lcom/vr/countrycode/util/InternationalNumber;
+  public final fun getIso ()Ljava/lang/String;
+  public final fun getNationalNumber ()Ljava/lang/String;
+  public fun <init> (Ljava/lang/String;Ljava/lang/String;)V
+  public fun equals (Ljava/lang/Object;)Z
+  public fun hashCode ()I
+  public fun toString ()Ljava/lang/String;
+}
+
+public final class com.vr.countrycode.util.PhoneNumberFormatWatcher : android.text.TextWatcher {
+  public final fun getFormatEnabled ()Z
+  public final fun getIso ()Ljava/lang/String;
+  public final fun reformat (Landroid/text/Editable;)V
+  public fun <init> (Landroid/content/Context;Ljava/lang/String;ZLkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;)V
+  public fun afterTextChanged (Landroid/text/Editable;)V
+  public fun beforeTextChanged (Ljava/lang/CharSequence;III)V
+  public fun onTextChanged (Ljava/lang/CharSequence;III)V
+}
+
+public final class com.vr.countrycode.util.PhoneNumberHelper {
+  public static final field INSTANCE Lcom/vr/countrycode/util/PhoneNumberHelper;
+  public static final fun deleteDigitBeforeSeparator (Ljava/lang/CharSequence;I)Lkotlin/Pair;
+  public static final fun detectInternational (Landroid/content/Context;Ljava/lang/CharSequence;)Lcom/vr/countrycode/util/InternationalNumber;
+  public static final fun digitsOf (Ljava/lang/CharSequence;)Ljava/lang/String;
+  public static final fun exampleHint (Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+  public static final fun formatAsYouType (Landroid/content/Context;Ljava/lang/String;Ljava/lang/CharSequence;I)Lcom/vr/countrycode/util/FormattedNumber;
+  public static final fun formatE164 (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  public static final fun formatInternational (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  public static final fun isValid (Landroid/content/Context;Lio/michaelrocks/libphonenumber/android/Phonenumber$PhoneNumber;Ljava/lang/String;)Z
+  public static final fun isValid (Landroid/content/Context;Lio/michaelrocks/libphonenumber/android/Phonenumber$PhoneNumber;Ljava/lang/String;Z)Z
+  public static final fun isValid (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Z
+  public static final fun isValid (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Z)Z
+  public static final fun kindOf (Lio/michaelrocks/libphonenumber/android/PhoneNumberUtil$PhoneNumberType;)Lcom/vr/countrycode/model/PhoneNumberKind;
+  public static final fun parse (Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Lio/michaelrocks/libphonenumber/android/Phonenumber$PhoneNumber;
+  public static final fun regionForNumber (Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
+  public static final fun util (Landroid/content/Context;)Lio/michaelrocks/libphonenumber/android/PhoneNumberUtil;
+  public static final fun validate (Landroid/content/Context;Ljava/lang/CharSequence;Ljava/lang/String;)Lcom/vr/countrycode/model/PhoneNumberValidation;
+  public static final fun validate (Landroid/content/Context;Ljava/lang/CharSequence;Ljava/lang/String;Z)Lcom/vr/countrycode/model/PhoneNumberValidation;
+}
+
+public final class com.vr.countrycode.util.ValidationMessages {
+  public static final field INSTANCE Lcom/vr/countrycode/util/ValidationMessages;
+  public static final fun errorMessage (Landroid/content/Context;Lcom/vr/countrycode/model/PhoneNumberValidation;Lcom/vr/countrycode/model/Country;)Ljava/lang/String;
+  public static final fun shouldShowError (Lcom/vr/countrycode/model/PhoneNumberValidation;ZII)Z
+}

@@ -1,0 +1,168 @@
+public final class com.vr.countrycode.hint.PhoneNumberHintLauncher {
+  public final fun launch (Lkotlin/jvm/functions/Function0;)V
+  public final fun unregister ()V
+  public fun <init> (Landroidx/activity/ComponentActivity;Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+  public static final field Companion Lcom/vr/countrycode/hint/PhoneNumberHintLauncher$Companion;
+  public static final fun findActivity (Landroid/content/Context;)Landroidx/activity/ComponentActivity;
+}
+
+public final class com.vr.countrycode.hint.PhoneNumberHintLauncher$Companion {
+  public final fun findActivity (Landroid/content/Context;)Landroidx/activity/ComponentActivity;
+}
+
+public final class com.vr.countrycode.view.VRCountryCodePicker : android.widget.LinearLayout {
+  protected fun onDetachedFromWindow ()V
+  protected fun onRestoreInstanceState (Landroid/os/Parcelable;)V
+  protected fun onSaveInstanceState ()Landroid/os/Parcelable;
+  public final fun availableCountries ()Ljava/util/List;
+  public final fun getArrowColor ()Ljava/lang/Integer;
+  public final fun getCountryPreference ()Ljava/lang/String;
+  public final fun getCustomMasterCountries ()Ljava/lang/String;
+  public final fun getDefaultCountry ()Lcom/vr/countrycode/model/Country;
+  public final fun getDefaultCountryCode ()Ljava/lang/String;
+  public final fun getDefaultCountryName ()Ljava/lang/String;
+  public final fun getDefaultCountryNameCode ()Ljava/lang/String;
+  public final fun getDialogBackgroundColor ()Ljava/lang/Integer;
+  public final fun getDialogTextColor ()Ljava/lang/Integer;
+  public final fun getExcludedCountries ()Ljava/lang/String;
+  public final fun getFullNumber ()Ljava/lang/String;
+  public final fun getFullNumberWithPlus ()Ljava/lang/String;
+  public final fun getHideNameCode ()Z
+  public final fun getHidePhoneCode ()Z
+  public final fun getMobileMax ()Ljava/lang/String;
+  public final fun getMobileMin ()Ljava/lang/String;
+  public final fun getNationalNumber ()Ljava/lang/String;
+  public final fun getNumber ()Ljava/lang/String;
+  public final fun getPhoneNumber ()Lio/michaelrocks/libphonenumber/android/Phonenumber$PhoneNumber;
+  public final fun getPickerBackgroundColor ()I
+  public final fun getPreferredCountries ()Ljava/util/List;
+  public final fun getRegisteredPhoneNumberView ()Landroid/widget/TextView;
+  public final fun getSelectedCountry ()Lcom/vr/countrycode/model/Country;
+  public final fun getSelectedCountryCode ()Ljava/lang/String;
+  public final fun getSelectedCountryCodeAsInt ()I
+  public final fun getSelectedCountryCodeWithPlus ()Ljava/lang/String;
+  public final fun getSelectedCountryName ()Ljava/lang/String;
+  public final fun getSelectedCountryNameCode ()Ljava/lang/String;
+  public final fun getShowArrow ()Z
+  public final fun getShowFlag ()Z
+  public final fun getShowFullName ()Z
+  public final fun getTextColor ()I
+  public final fun getTypeFace ()Landroid/graphics/Typeface;
+  public final fun getValidation ()Lcom/vr/countrycode/model/PhoneNumberValidation;
+  public final fun isCountryAllowed (Lcom/vr/countrycode/model/Country;)Z
+  public final fun isCountryByTimeZoneEnabled ()Z
+  public final fun isExampleNumberShown ()Z
+  public final fun isHintEnabled ()Z
+  public final fun isKeyboardAutoPopOnSearch ()Z
+  public final fun isMobileOnly ()Z
+  public final fun isPhoneAutoFormatterEnabled ()Z
+  public final fun isPickerClickable ()Z
+  public final fun isRecentCountriesEnabled ()Z
+  public final fun isSelectionDialogShowSearch ()Z
+  public final fun isValid ()Z
+  public final fun registerPhoneNumberTextView (Landroid/widget/TextView;)V
+  public final fun resetToDefaultCountry ()V
+  public final fun selectCountry (Lcom/vr/countrycode/model/Country;)V
+  public final fun setArrowColor (Ljava/lang/Integer;)V
+  public final fun setArrowSizePx (I)V
+  public final fun setCountryByTimeZoneEnabled (Z)V
+  public final fun setCountryForNameCode (Ljava/lang/String;)V
+  public final fun setCountryForPhoneCode (I)V
+  public final fun setCountryPreference (Ljava/lang/String;)V
+  public final fun setCustomMasterCountries (Ljava/lang/String;)V
+  public final fun setDefaultCountryUsingNameCode (Ljava/lang/String;)V
+  public final fun setDialogBackgroundColor (Ljava/lang/Integer;)V
+  public final fun setDialogTextColor (Ljava/lang/Integer;)V
+  public final fun setExampleNumberShown (Z)V
+  public final fun setExcludedCountries (Ljava/lang/String;)V
+  public final fun setFlagSizePx (I)V
+  public final fun setFullNumber (Ljava/lang/String;)V
+  public final fun setHideNameCode (Z)V
+  public final fun setHidePhoneCode (Z)V
+  public final fun setHintEnabled (Z)V
+  public final fun setKeyboardAutoPopOnSearch (Z)V
+  public final fun setMobileOnly (Z)V
+  public final fun setOnCountryChangeListener (Lcom/vr/countrycode/view/VRCountryCodePicker$OnCountryChangeListener;)V
+  public final fun setPhoneAutoFormatterEnabled (Z)V
+  public final fun setPhoneNumberValidityListener (Lcom/vr/countrycode/view/VRCountryCodePicker$PhoneNumberValidityListener;)V
+  public final fun setPickerBackgroundColor (I)V
+  public final fun setPickerClickable (Z)V
+  public final fun setRecentCountriesEnabled (Z)V
+  public final fun setSelectionDialogShowSearch (Z)V
+  public final fun setShowArrow (Z)V
+  public final fun setShowFlag (Z)V
+  public final fun setShowFullName (Z)V
+  public final fun setTextColor (I)V
+  public final fun setTextSizePx (I)V
+  public final fun setTypeFace (Landroid/graphics/Typeface;)V
+  public final fun setTypeFace (Ljava/lang/String;)V
+  public final fun showCountryPicker ()V
+  public fun <init> (Landroid/content/Context;)V
+  public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+  public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+  public fun getAccessibilityClassName ()Ljava/lang/CharSequence;
+  public static final field PREVIEW_CODE Ljava/lang/String;
+  public static final field PREVIEW_FLAG Ljava/lang/String;
+  public static final field TAG Ljava/lang/String;
+}
+
+public abstract interface com.vr.countrycode.view.VRCountryCodePicker$OnCountryChangeListener {
+  public abstract fun onCountrySelected (Lcom/vr/countrycode/model/Country;)V
+}
+
+public abstract interface com.vr.countrycode.view.VRCountryCodePicker$PhoneNumberValidityListener {
+  public abstract fun onValidityChanged (Lcom/vr/countrycode/view/VRCountryCodePicker;Z)V
+}
+
+public final class com.vr.countrycode.view.VRPhoneInputLayout : android.widget.LinearLayout {
+  protected fun dispatchRestoreInstanceState (Landroid/util/SparseArray;)V
+  protected fun dispatchSaveInstanceState (Landroid/util/SparseArray;)V
+  protected fun onAttachedToWindow ()V
+  protected fun onDetachedFromWindow ()V
+  protected fun onRestoreInstanceState (Landroid/os/Parcelable;)V
+  protected fun onSaveInstanceState ()Landroid/os/Parcelable;
+  public final fun clear ()V
+  public final fun getCountry ()Lcom/vr/countrycode/model/Country;
+  public final fun getEditText ()Landroid/widget/EditText;
+  public final fun getErrorColor ()I
+  public final fun getExcludedCountries ()Ljava/lang/String;
+  public final fun getFocusedStrokeColor ()I
+  public final fun getNumber ()Ljava/lang/String;
+  public final fun getPicker ()Lcom/vr/countrycode/view/VRCountryCodePicker;
+  public final fun getShowStatus ()Z
+  public final fun getStrokeColor ()I
+  public final fun getValidColor ()I
+  public final fun getValidation ()Lcom/vr/countrycode/model/PhoneNumberValidation;
+  public final fun isExampleNumberShown ()Z
+  public final fun isMobileOnly ()Z
+  public final fun isPhoneNumberHintEnabled ()Z
+  public final fun isRevealOnKeyboardEnabled ()Z
+  public final fun isValid ()Z
+  public final fun requestPhoneNumberHint ()V
+  public final fun revealWholeInput ()V
+  public final fun setErrorColor (I)V
+  public final fun setExampleNumberShown (Z)V
+  public final fun setExcludedCountries (Ljava/lang/String;)V
+  public final fun setFocusedStrokeColor (I)V
+  public final fun setMobileOnly (Z)V
+  public final fun setNumber (Ljava/lang/String;)V
+  public final fun setOnDoneListener (Lcom/vr/countrycode/view/VRPhoneInputLayout$OnDoneListener;)V
+  public final fun setOnPhoneNumberChangeListener (Lcom/vr/countrycode/view/VRPhoneInputLayout$OnPhoneNumberChangeListener;)V
+  public final fun setPhoneNumberHintEnabled (Z)V
+  public final fun setRevealOnKeyboardEnabled (Z)V
+  public final fun setShowStatus (Z)V
+  public final fun setStrokeColor (I)V
+  public final fun setValidColor (I)V
+  public fun <init> (Landroid/content/Context;)V
+  public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+  public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+  public fun setEnabled (Z)V
+}
+
+public abstract interface com.vr.countrycode.view.VRPhoneInputLayout$OnDoneListener {
+  public abstract fun onDone (Lcom/vr/countrycode/view/VRPhoneInputLayout;Ljava/lang/String;)V
+}
+
+public abstract interface com.vr.countrycode.view.VRPhoneInputLayout$OnPhoneNumberChangeListener {
+  public abstract fun onPhoneNumberChanged (Lcom/vr/countrycode/view/VRPhoneInputLayout;Ljava/lang/String;Z)V
+}

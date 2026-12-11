@@ -1,0 +1,1 @@
+-keep class com.vr.countrycode.hint.PlayServicesPhoneNumberHintProvider { public <init>(); }

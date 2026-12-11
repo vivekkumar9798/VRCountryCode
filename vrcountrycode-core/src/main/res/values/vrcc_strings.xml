@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vrcc_phone_code" translatable="false">+%s</string>
+    <string name="vrcc_country_name_and_code" translatable="false">%1$s (%2$s)</string>
+    <string name="vrcc_country_code_and_phone_code" translatable="false">(%1$s) +%2$s</string>
+    <string name="vrcc_country_full_name_and_phone_code" translatable="false">%1$s +%2$s</string>
+    <string name="vrcc_search_hint">Search country</string>
+    <string name="vrcc_no_result_found">No result found</string>
+    <string name="vrcc_select_country">Select Country</string>
+    <string name="vrcc_cd_picker">Country %1$s, %2$s. Change country</string>
+    <string name="vrcc_section_recent">Recent</string>
+    <string name="vrcc_section_suggested">Suggested</string>
+    <string name="vrcc_section_all">All countries</string>
+    <string name="vrcc_cd_selected">Selected</string>
+    <string name="vrcc_phone_label">Mobile number</string>
+    <string name="vrcc_phone_placeholder">Enter mobile number</string>
+    <string name="vrcc_status_empty">Select your country and enter your number</string>
+    <string name="vrcc_status_valid">Looks good</string>
+    <string name="vrcc_status_invalid">Enter a valid number for %1$s</string>
+    <string name="vrcc_cd_clear">Clear number</string>
+    <string name="vrcc_status_too_short">Number is too short</string>
+    <string name="vrcc_status_too_long">Number is too long</string>
+    <string name="vrcc_status_not_mobile">Enter a mobile number</string>
+    <string name="vrcc_status_wrong_country">This looks like a number from %1$s</string>
+</resources>

@@ -1,0 +1,44 @@
+public final class com.vr.countrycode.compose.CountrySaverKt {
+  public static final fun getCountrySaver ()Landroidx/compose/runtime/saveable/Saver;
+}
+
+public final class com.vr.countrycode.compose.PhoneNumberHintKt {
+  public static final fun rememberPhoneNumberHintLauncher (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/runtime/Composer;II)Lkotlin/jvm/functions/Function0;
+}
+
+public final class com.vr.countrycode.compose.PhoneNumberState {
+  public final fun clear ()V
+  public final fun getCountry ()Lcom/vr/countrycode/model/Country;
+  public final fun getE164 ()Ljava/lang/String;
+  public final fun getExcludedIsos ()Ljava/util/List;
+  public final fun getMobileOnly ()Z
+  public final fun getOnlyIsos ()Ljava/util/List;
+  public final fun getText ()Ljava/lang/String;
+  public final fun getTextFieldValue ()Landroidx/compose/ui/text/input/TextFieldValue;
+  public final fun getValidation ()Lcom/vr/countrycode/model/PhoneNumberValidation;
+  public final fun isAllowed (Lcom/vr/countrycode/model/Country;)Z
+  public final fun isEmpty ()Z
+  public final fun isValid ()Z
+  public final fun onValueChange (Landroidx/compose/ui/text/input/TextFieldValue;)V
+  public final fun selectCountry (Lcom/vr/countrycode/model/Country;)V
+  public final fun setNumber (Ljava/lang/String;)V
+  public static final field Companion Lcom/vr/countrycode/compose/PhoneNumberState$Companion;
+}
+
+public final class com.vr.countrycode.compose.PhoneNumberState$Companion {
+}
+
+public final class com.vr.countrycode.compose.PhoneNumberStateKt {
+  public static final fun rememberPhoneNumberState (Ljava/lang/String;ZLjava/lang/String;Ljava/util/List;Ljava/util/List;Landroidx/compose/runtime/Composer;II)Lcom/vr/countrycode/compose/PhoneNumberState;
+}
+
+public final class com.vr.countrycode.compose.VRCountryCodePickerKt {
+  public static final fun CountryPickerBottomSheet (Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/util/List;Ljava/lang/String;Ljava/util/List;ZZLjava/util/List;Ljava/util/List;Landroidx/compose/runtime/Composer;II)V
+  public static final fun VRCountryCodePicker (Lcom/vr/countrycode/model/Country;Lkotlin/jvm/functions/Function1;Landroidx/compose/ui/Modifier;Ljava/util/List;ZZZZZZLandroidx/compose/ui/text/TextStyle;Ljava/util/List;Ljava/util/List;Landroidx/compose/runtime/Composer;III)V
+  public static final fun rememberCountries (Landroidx/compose/runtime/Composer;I)Ljava/util/List;
+  public static final fun rememberDetectedCountry (Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Lcom/vr/countrycode/model/Country;
+}
+
+public final class com.vr.countrycode.compose.VRPhoneNumberFieldKt {
+  public static final fun VRPhoneNumberField (Lcom/vr/countrycode/compose/PhoneNumberState;Landroidx/compose/ui/Modifier;Ljava/lang/String;Ljava/util/List;ZZZLandroidx/compose/ui/text/TextStyle;Landroidx/compose/material3/TextFieldColors;Lkotlin/jvm/functions/Function0;Ljava/lang/String;ZLandroidx/compose/runtime/Composer;III)V
+}

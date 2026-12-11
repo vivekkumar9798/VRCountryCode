@@ -25,4 +25,8 @@ dependencyResolutionManagement {
 rootProject.name = "CountryCodeModule"
 include(":app")
 include(":vrcountrycode")
+include(":vrcountrycode-core")
+include(":vrcountrycode-views")
+include(":vrcountrycode-compose")
+include(":vrcountrycode-hint")
  
