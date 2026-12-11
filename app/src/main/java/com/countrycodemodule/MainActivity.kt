@@ -14,6 +14,7 @@ import com.countrycodemodule.ui.compose.PhoneNumberInput
 import com.countrycodemodule.ui.theme.DemoTheme
 import com.google.android.material.color.DynamicColors
 import com.google.android.material.snackbar.Snackbar
+import com.vr.countrycode.model.PhoneNumberKind
 import com.vr.countrycode.util.PhoneNumberHelper
 
 class MainActivity : AppCompatActivity() {
@@ -102,9 +103,23 @@ class MainActivity : AppCompatActivity() {
         val number = currentNumber ?: return
         hideKeyboard()
         val pretty = PhoneNumberHelper.formatInternational(this, number, null) ?: number
-        Snackbar.make(binding.root, getString(R.string.code_sent_message, pretty), Snackbar.LENGTH_LONG)
+        val message = kindLabel(number)?.let { getString(R.string.code_sent_message_with_kind, pretty, it) }
+            ?: getString(R.string.code_sent_message, pretty)
+        Snackbar.make(binding.root, message, Snackbar.LENGTH_LONG)
             .setAnchorView(binding.bottomBar)
             .show()
+    }
+
+    private fun kindLabel(e164: String): String? {
+        val iso = PhoneNumberHelper.regionForNumber(this, e164) ?: return null
+        val res = when (PhoneNumberHelper.validate(this, e164, iso).kind) {
+            PhoneNumberKind.MOBILE -> R.string.kind_mobile
+            PhoneNumberKind.FIXED_LINE_OR_MOBILE -> R.string.kind_fixed_line_or_mobile
+            PhoneNumberKind.VOIP -> R.string.kind_voip
+            PhoneNumberKind.PERSONAL_NUMBER -> R.string.kind_personal
+            else -> return null
+        }
+        return getString(res)
     }
 
     private fun hideKeyboard() {

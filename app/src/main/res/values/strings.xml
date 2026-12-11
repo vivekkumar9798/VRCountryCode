@@ -7,4 +7,9 @@
     <string name="action_continue">Continue</string>
     <string name="terms_text">By continuing you agree to receive an SMS. Carrier rates may apply.</string>
     <string name="code_sent_message">Verification code sent to %1$s</string>
+    <string name="code_sent_message_with_kind">Verification code sent to %1$s (%2$s)</string>
+    <string name="kind_mobile">mobile</string>
+    <string name="kind_fixed_line_or_mobile">mobile or landline</string>
+    <string name="kind_voip">VoIP</string>
+    <string name="kind_personal">personal number</string>
 </resources>

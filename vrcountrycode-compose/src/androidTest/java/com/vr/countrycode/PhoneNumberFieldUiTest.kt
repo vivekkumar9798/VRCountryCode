@@ -1,14 +1,17 @@
 package com.vr.countrycode
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.vr.countrycode.compose.PhoneNumberState
+import com.vr.countrycode.compose.VRCountryCodeDefaults
 import com.vr.countrycode.compose.VRPhoneNumberField
 import com.vr.countrycode.compose.rememberPhoneNumberState
 import org.junit.Assert.assertEquals
@@ -77,5 +80,42 @@ class PhoneNumberFieldUiTest {
         rule.onNodeWithText("Looks good").assertIsDisplayed()
         assertEquals("jp", state.country.iso)
         assertEquals("+819012345678", state.e164)
+    }
+
+    @Test
+    fun placeholderIsAMessageNotANumber() {
+        show("in")
+        rule.onNodeWithText("Enter mobile number").assertIsDisplayed()
+        rule.onNodeWithText("081234 56789").assertDoesNotExist()
+    }
+
+    @Test
+    fun exampleNumberShownWhenEnabled() {
+        rule.setContent {
+            MaterialTheme {
+                state = rememberPhoneNumberState(defaultIso = "in")
+                VRPhoneNumberField(state = state, showExampleNumber = true)
+            }
+        }
+        rule.onNodeWithText("081234 56789").assertIsDisplayed()
+    }
+
+    @Test
+    fun customPickerColorsOpenTheSheet() {
+        rule.setContent {
+            MaterialTheme {
+                state = rememberPhoneNumberState(defaultIso = "in")
+                VRPhoneNumberField(
+                    state = state,
+                    pickerColors = VRCountryCodeDefaults.colors(
+                        textColor = Color.Red,
+                        sheetContainerColor = Color.White,
+                        sectionHeaderColor = Color.Blue,
+                    ),
+                )
+            }
+        }
+        rule.onNodeWithText("+91").performClick()
+        rule.onNodeWithText("Select Country").assertIsDisplayed()
     }
 }

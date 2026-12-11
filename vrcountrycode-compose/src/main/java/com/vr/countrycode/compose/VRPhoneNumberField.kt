@@ -48,6 +48,7 @@ fun VRPhoneNumberField(
     onDone: () -> Unit = {},
     placeholder: String? = stringResource(R.string.vrcc_phone_placeholder),
     showExampleNumber: Boolean = false,
+    pickerColors: VRCountryCodeColors = VRCountryCodeDefaults.colors(),
 ) {
     val context = LocalContext.current
     val interactionSource = remember { MutableInteractionSource() }
@@ -88,6 +89,7 @@ fun VRPhoneNumberField(
                 onlyIsos = state.onlyIsos,
                 excludedIsos = state.excludedIsos,
                 enabled = enabled,
+                colors = pickerColors,
             )
         },
         trailingIcon = {

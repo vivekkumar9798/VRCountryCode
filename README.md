@@ -75,12 +75,27 @@ dependencyResolutionManagement {
 }
 ```
 
-Add the dependency:
+Add the dependency. The library comes in small modules, so you only ship what you use:
+
+| Artifact | What it has | Use it when |
+|---|---|---|
+| `vrcountrycode` | All four modules below | You want everything (simplest) |
+| `vrcountrycode-core` | Country list, validation, formatting (`PhoneNumberHelper`, `CountryUtils`) | You build your own UI |
+| `vrcountrycode-views` | `VRCountryCodePicker` and `VRPhoneInputLayout` for XML | Your app uses XML layouts |
+| `vrcountrycode-compose` | `VRCountryCodePicker`, `VRPhoneNumberField`, `rememberPhoneNumberState` | Your app uses Jetpack Compose |
+| `vrcountrycode-hint` | Google Phone Number Hint (adds Play Services) | You want the "pick your number" sheet |
+
+`views` and `compose` include `core`. The phone number hint turns on by itself when `vrcountrycode-hint` is on the classpath, so leave it out if you do not want Play Services in your app.
 
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.vivekkumar9798:VRCountryCode:1.1.0")
+    // everything
+    implementation("com.github.vivekkumar9798.VRCountryCode:vrcountrycode:2.0.0")
+
+    // or only what you need, for example a Compose app with the number hint:
+    // implementation("com.github.vivekkumar9798.VRCountryCode:vrcountrycode-compose:2.0.0")
+    // implementation("com.github.vivekkumar9798.VRCountryCode:vrcountrycode-hint:2.0.0")
 }
 ```
 
@@ -88,24 +103,30 @@ Or with a version catalog:
 
 ```toml
 [versions]
-vrcountrycode = "1.1.0"
+vrcountrycode = "2.0.0"
 
 [libraries]
-vrcountrycode = { module = "com.github.vivekkumar9798:VRCountryCode", version.ref = "vrcountrycode" }
+vrcountrycode = { module = "com.github.vivekkumar9798.VRCountryCode:vrcountrycode", version.ref = "vrcountrycode" }
+vrcountrycode-core = { module = "com.github.vivekkumar9798.VRCountryCode:vrcountrycode-core", version.ref = "vrcountrycode" }
+vrcountrycode-views = { module = "com.github.vivekkumar9798.VRCountryCode:vrcountrycode-views", version.ref = "vrcountrycode" }
+vrcountrycode-compose = { module = "com.github.vivekkumar9798.VRCountryCode:vrcountrycode-compose", version.ref = "vrcountrycode" }
+vrcountrycode-hint = { module = "com.github.vivekkumar9798.VRCountryCode:vrcountrycode-hint", version.ref = "vrcountrycode" }
 ```
+
+Upgrading from 1.x: change the dependency to `com.github.vivekkumar9798.VRCountryCode:vrcountrycode:2.0.0`. Package names and APIs are the same. Two visible changes: the empty number field now shows "Enter mobile number" instead of an example number (turn the old look back on with `vrcc_showExampleNumber` / `showExampleNumber = true`), and `VRPhoneNumberField` has no label by default (pass `label = ...` to add one).
 
 ### Option 2: download from GitHub Releases
 
-Every [release](https://github.com/vivekkumar9798/VRCountryCode/releases) has the library `.aar`, a sources jar and a demo app `.apk`.
-If you add the `.aar` by hand, you also need its dependencies (libphonenumber-android, Material, Compose Material 3, play-services-auth). JitPack adds them for you.
+Every [release](https://github.com/vivekkumar9798/VRCountryCode/releases) has the `.aar` files of each module, sources jars and a demo app `.apk`.
+If you add the `.aar` files by hand, you also need their dependencies (libphonenumber-android, Material, Compose Material 3, play-services-auth). JitPack adds them for you.
 
 ### Option 3: as a module
 
-Copy the `vrcountrycode` folder into your project, then:
+Copy the `vrcountrycode*` folders and `gradle/vrcc-publish.gradle.kts`, `gradle/vrcc-api.gradle.kts` into your project, then:
 
 ```kotlin
 // settings.gradle.kts
-include(":vrcountrycode")
+include(":vrcountrycode", ":vrcountrycode-core", ":vrcountrycode-views", ":vrcountrycode-compose", ":vrcountrycode-hint")
 
 // app/build.gradle.kts
 dependencies {
@@ -116,7 +137,7 @@ dependencies {
 ### Option 4: from Maven Local
 
 ```bash
-./gradlew :vrcountrycode:publishToMavenLocal
+./gradlew publishToMavenLocal
 ```
 
 ```kotlin
@@ -131,7 +152,7 @@ dependencyResolutionManagement {
 
 // app/build.gradle.kts
 dependencies {
-    implementation("com.vr:vrcountrycode:1.1.0")
+    implementation("com.vr:vrcountrycode:2.0.0")
 }
 ```
 
@@ -217,6 +238,23 @@ VRCountryCodePicker(
     preferredIsos = listOf("IN", "US"),
 )
 ```
+
+To change colors (same options as the XML `vrcc_textColor`, `vrcc_arrowColor` and dialog colors). Anything you leave out follows your `MaterialTheme`:
+
+```kotlin
+VRPhoneNumberField(
+    state = state,
+    pickerColors = VRCountryCodeDefaults.colors(
+        textColor = MaterialTheme.colorScheme.primary,
+        arrowColor = MaterialTheme.colorScheme.primary,
+        sheetContainerColor = MaterialTheme.colorScheme.surface,
+        sectionHeaderColor = MaterialTheme.colorScheme.tertiary,
+        selectedIconColor = MaterialTheme.colorScheme.tertiary,
+    ),
+)
+```
+
+`VRCountryCodePicker` and `CountryPickerBottomSheet` take the same `colors` parameter.
 
 ## Picker only: XML
 
@@ -346,13 +384,16 @@ The `app` module is a sample login screen. It has an XML and a Compose version o
 ## Tests
 
 ```bash
-./gradlew :vrcountrycode:testDebugUnitTest
-./gradlew :vrcountrycode:connectedDebugAndroidTest   # needs a device or emulator
+./gradlew testDebugUnitTest
+./gradlew connectedDebugAndroidTest   # needs a device or emulator
+./gradlew apiCheck                    # fails if the public API changed
 ```
 
 The instrumented tests check every country code and NANP area code against libphonenumber. They also cover formatting, cursor position, every validation status, mobile-only mode, country exclusion, state restore, international paste and backspace over separators. Compose UI tests drive the real `VRPhoneNumberField`.
 
-CI runs the unit tests, lint and both builds on every push and pull request.
+CI runs the unit tests, lint, the API check and both builds on every push and pull request, and runs the device tests on Android 7.0 (API 24) and Android 15 (API 35) emulators.
+
+The public API of each module is saved in its `api/` folder. If you change it on purpose, run `./gradlew apiDump` and commit the updated files.
 
 ## Built with
 

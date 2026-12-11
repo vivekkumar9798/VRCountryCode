@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -31,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -78,6 +80,7 @@ fun VRCountryCodePicker(
     textStyle: TextStyle = MaterialTheme.typography.bodyLarge,
     onlyIsos: List<String> = emptyList(),
     excludedIsos: List<String> = emptyList(),
+    colors: VRCountryCodeColors = VRCountryCodeDefaults.colors(),
 ) {
     var showSheet by rememberSaveable { mutableStateOf(false) }
     val description = stringResource(R.string.vrcc_cd_picker, selectedCountry.name, selectedCountry.phoneCodeWithPlus)
@@ -98,10 +101,10 @@ fun VRCountryCodePicker(
             selectedCountry.phoneCodeWithPlus.takeIf { showPhoneCode },
         ).joinToString(" ")
         if (label.isNotEmpty()) {
-            Text(text = label, style = textStyle.copy(textDirection = TextDirection.Ltr))
+            Text(text = label, style = textStyle.copy(textDirection = TextDirection.Ltr), color = colors.textColor.takeOrElse { textStyle.color })
         }
         if (showArrow) {
-            Icon(painter = painterResource(R.drawable.vrcc_ic_arrow_drop_down), contentDescription = null)
+            Icon(painter = painterResource(R.drawable.vrcc_ic_arrow_drop_down), contentDescription = null, tint = colors.arrowColor.takeOrElse { LocalContentColor.current })
         }
     }
 
@@ -118,6 +121,7 @@ fun VRCountryCodePicker(
             selectedIso = selectedCountry.iso,
             showPhoneCode = showPhoneCode,
             showRecent = showRecent,
+            colors = colors,
         )
     }
 }
@@ -135,6 +139,7 @@ fun CountryPickerBottomSheet(
     showRecent: Boolean = true,
     onlyIsos: List<String> = emptyList(),
     excludedIsos: List<String> = emptyList(),
+    colors: VRCountryCodeColors = VRCountryCodeDefaults.colors(),
 ) {
     val context = LocalContext.current
     val sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
@@ -172,6 +177,8 @@ fun CountryPickerBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         modifier = modifier,
+        containerColor = colors.sheetContainerColor,
+        contentColor = colors.sheetContentColor,
     ) {
         Text(
             text = stringResource(R.string.vrcc_select_country),
@@ -207,8 +214,8 @@ fun CountryPickerBottomSheet(
         }
 
         LazyColumn(modifier = Modifier.fillMaxHeight(0.85f)) {
-            section("recent", R.string.vrcc_section_recent, filteredRecent, selectedIso, showPhoneCode, select)
-            section("suggested", R.string.vrcc_section_suggested, filteredPreferred, selectedIso, showPhoneCode, select)
+            section("recent", R.string.vrcc_section_recent, filteredRecent, selectedIso, showPhoneCode, colors, select)
+            section("suggested", R.string.vrcc_section_suggested, filteredPreferred, selectedIso, showPhoneCode, colors, select)
             val hasTopSections = filteredRecent.isNotEmpty() || filteredPreferred.isNotEmpty()
             section(
                 key = "all",
@@ -216,6 +223,7 @@ fun CountryPickerBottomSheet(
                 countries = filteredAll,
                 selectedIso = selectedIso,
                 showPhoneCode = showPhoneCode,
+                colors = colors,
                 onClick = select,
             )
         }
@@ -228,6 +236,7 @@ private fun LazyListScope.section(
     countries: List<Country>,
     selectedIso: String?,
     showPhoneCode: Boolean,
+    colors: VRCountryCodeColors,
     onClick: (Country) -> Unit,
 ) {
     if (countries.isEmpty()) return
@@ -236,25 +245,29 @@ private fun LazyListScope.section(
             Text(
                 text = stringResource(titleRes),
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
+                color = colors.sectionHeaderColor,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                    .background(colors.sectionHeaderContainerColor)
                     .padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 4.dp)
                     .semantics { heading() },
             )
         }
     }
     items(countries, key = { "${key}_${it.iso}" }) { country ->
-        CountryRow(country, country.iso == selectedIso, showPhoneCode) { onClick(country) }
+        CountryRow(country, country.iso == selectedIso, showPhoneCode, colors) { onClick(country) }
     }
 }
 
 @Composable
-private fun CountryRow(country: Country, selected: Boolean, showPhoneCode: Boolean, onClick: () -> Unit) {
+private fun CountryRow(country: Country, selected: Boolean, showPhoneCode: Boolean, colors: VRCountryCodeColors, onClick: () -> Unit) {
     ListItem(
         onClick = onClick,
-        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        colors = ListItemDefaults.colors(
+            containerColor = Color.Transparent,
+            headlineColor = colors.sheetContentColor,
+            trailingIconColor = colors.sheetContentColor,
+        ),
         leadingContent = {
             Text(text = country.flag, style = MaterialTheme.typography.headlineSmall)
         },
@@ -270,7 +283,7 @@ private fun CountryRow(country: Country, selected: Boolean, showPhoneCode: Boole
                     Icon(
                         painter = painterResource(R.drawable.vrcc_ic_check),
                         contentDescription = stringResource(R.string.vrcc_cd_selected),
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = colors.selectedIconColor,
                     )
                 }
             }
